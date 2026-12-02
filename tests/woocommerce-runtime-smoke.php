@@ -348,3 +348,5 @@ echo sprintf(
 	PHP_VERSION,
 	$storage_label
 );
+
+require __DIR__ . '/checkout-available-dates-runtime.php';

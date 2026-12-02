@@ -34,7 +34,7 @@ final class DeliveryOptionsRenderer {
 		}
 
 		$this->render_selected_delivery_notice( $options, $current_date, $current_slot );
-		$this->render_date_picker( $settings, $options, $current_date );
+		$this->render_date_picker( $options, $current_date );
 		$this->render_time_slot_picker( $settings, $options, $current_date, $current_slot );
 		echo '</div>';
 
@@ -189,41 +189,31 @@ final class DeliveryOptionsRenderer {
 		return '';
 	}
 
-	private function render_date_picker( array $settings, array $options, string $current ): void {
-		$available  = $this->available_options_by_date( $options );
-		$days_ahead = max( 7, min( 92, absint( $settings['checkout_delivery_days_ahead'] ?? 92 ) ) );
-		$today      = $this->today();
-		$days       = array();
-		$months     = array();
+	private function render_date_picker( array $options, string $current ): void {
+		// The schedule is the source of truth: unavailable dates and empty months
+		// must not become checkout choices or take up space in the calendar.
+		$available = $this->available_options_by_date( $options );
+		$timezone  = function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
+		$days      = array();
+		$months    = array();
 
-		for ( $offset = 0; $offset <= $days_ahead; $offset++ ) {
-			$date_time   = $today->modify( '+' . $offset . ' days' );
-			$date        = $date_time->format( 'Y-m-d' );
+		ksort( $available, SORT_STRING );
+		foreach ( $available as $date => $option ) {
+			$date_time   = new \DateTimeImmutable( $date . ' 00:00:00', $timezone );
 			$month_key   = $date_time->format( 'Y-m' );
 			$month_label = $this->month_label( $date_time );
-			$option      = $available[ $date ] ?? null;
-			$enabled     = is_array( $option );
-			$label       = $enabled ? (string) $option['label'] : $this->compact_date_label( $date_time );
 
 			$months[ $month_key ] = $month_label;
 			$days[] = array(
 				'date_time'   => $date_time,
 				'date'        => $date,
-				'enabled'     => $enabled,
-				'label'       => $label,
+				'label'       => (string) $option['label'],
 				'month_key'   => $month_key,
 				'month_label' => $month_label,
 			);
 		}
 
-		$available_dates       = array_keys( $available );
-		sort( $available_dates, SORT_STRING );
-		$first_available_date  = (string) ( $available_dates[0] ?? '' );
-		$first_available_month = 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $first_available_date ) ? substr( $first_available_date, 0, 7 ) : '';
-		$active_month          = '' !== $current ? substr( $current, 0, 7 ) : $first_available_month;
-		if ( '' === $active_month || ! isset( $months[ $active_month ] ) ) {
-			$active_month = (string) array_key_first( $months );
-		}
+		$active_month = isset( $available[ $current ] ) ? substr( $current, 0, 7 ) : (string) array_key_first( $months );
 
 		echo '<div class="soocool-delivery-options__section-label soocool-delivery-options__step"><span class="soocool-delivery-options__step-number" aria-hidden="true">1</span><span>' . esc_html__( 'Bezorgdatum', 'soocool-for-woocommerce' ) . '</span></div>';
 
@@ -250,42 +240,22 @@ final class DeliveryOptionsRenderer {
 		foreach ( $days as $day ) {
 			$date_time   = $day['date_time'];
 			$date        = (string) $day['date'];
-			$enabled     = (bool) $day['enabled'];
 			$label       = (string) $day['label'];
 			$month_key   = (string) $day['month_key'];
 			$month_label = (string) $day['month_label'];
 			$visible     = $month_key === $active_month;
-			$classes     = 'soocool-delivery-day' . ( $enabled ? ' is-available' : ' is-disabled' );
-			$input_label = $label;
-			if ( ! $enabled ) {
-				$input_label = sprintf(
-					/* translators: %s: delivery date label, for example donderdag 25 juni. */
-					__( '%s - niet beschikbaar', 'soocool-for-woocommerce' ),
-					$label
-				);
-			}
-
-			echo '<label class="' . esc_attr( $classes ) . '" data-soocool-delivery-month="' . esc_attr( $month_key ) . '" data-soocool-delivery-month-label="' . esc_attr( $month_label ) . '" aria-hidden="' . esc_attr( $visible ? 'false' : 'true' ) . '"';
-			if ( ! $enabled ) {
-				echo ' aria-disabled="true"';
-			}
+			echo '<label class="soocool-delivery-day is-available" data-soocool-delivery-month="' . esc_attr( $month_key ) . '" data-soocool-delivery-month-label="' . esc_attr( $month_label ) . '" aria-hidden="' . esc_attr( $visible ? 'false' : 'true' ) . '"';
 			if ( ! $visible ) {
 				echo ' hidden';
 			}
 			echo '>';
-			echo '<input type="radio" name="' . esc_attr( self::FIELD_DATE ) . '" value="' . esc_attr( $date ) . '" data-delivery-label="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $input_label ) . '" ';
-			if ( ! $enabled ) {
-				echo 'disabled aria-disabled="true" ';
-			}
+			echo '<input type="radio" name="' . esc_attr( self::FIELD_DATE ) . '" value="' . esc_attr( $date ) . '" data-delivery-label="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $label ) . '" ';
 			checked( $current, $date );
 			echo ' />';
 			echo '<span class="soocool-delivery-day__card">';
 			echo '<span class="soocool-delivery-day__weekday">' . esc_html( $this->short_weekday( $date_time ) ) . '</span>';
 			echo '<span class="soocool-delivery-day__day">' . esc_html( $date_time->format( 'j' ) ) . '</span>';
 			echo '<span class="soocool-delivery-day__month">' . esc_html( $this->short_month( $date_time ) ) . '</span>';
-			if ( ! $enabled ) {
-				echo '<span class="soocool-delivery-options__screen-reader-text">' . esc_html__( 'Niet beschikbaar', 'soocool-for-woocommerce' ) . '</span>';
-			}
 			echo '</span>';
 			echo '</label>';
 		}
@@ -381,19 +351,6 @@ final class DeliveryOptionsRenderer {
 		}
 
 		return $available;
-	}
-
-	private function today(): \DateTimeImmutable {
-		$timezone = function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
-		try {
-			return new \DateTimeImmutable( 'today', $timezone );
-		} catch ( \Exception ) {
-			return new \DateTimeImmutable( gmdate( 'Y-m-d' ) . ' 00:00:00', new \DateTimeZone( 'UTC' ) );
-		}
-	}
-
-	private function compact_date_label( \DateTimeImmutable $date ): string {
-		return trim( $this->localized_date( 'D j M', $date ) );
 	}
 
 	private function short_weekday( \DateTimeImmutable $date ): string {

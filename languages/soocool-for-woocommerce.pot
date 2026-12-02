@@ -46,11 +46,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:263
-msgid "%s - niet beschikbaar"
-msgstr ""
-
-
 #: assets/build/admin.js:1116
 msgid "7–92 dagen zichtbaar in checkout."
 msgstr ""
@@ -376,7 +371,7 @@ msgid "Beschikbaar"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:242
+#: src/Checkout/DeliveryOptionsRenderer.php:232
 msgid "Beschikbare bezorgdagen voor %s"
 msgstr ""
 
@@ -451,7 +446,7 @@ msgid "Bezorgdagen"
 msgstr ""
 
 
-#: src/Admin/PrivacyPolicy.php:22 src/Checkout/DeliveryOptionsRenderer.php:228 src/Checkout/DeliveryOrderDetails.php:32 src/Checkout/DeliveryOrderDetails.php:68
+#: src/Admin/PrivacyPolicy.php:22 src/Checkout/DeliveryOptionsRenderer.php:218 src/Checkout/DeliveryOrderDetails.php:32 src/Checkout/DeliveryOrderDetails.php:68
 msgid "Bezorgdatum"
 msgstr ""
 
@@ -471,7 +466,7 @@ msgid "Bezorgkeuze in klassieke checkout actief"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:235
+#: src/Checkout/DeliveryOptionsRenderer.php:225
 msgid "Bezorgmaand kiezen"
 msgstr ""
 
@@ -626,7 +621,7 @@ msgid "Cut-off tijd"
 msgstr ""
 
 
-#: assets/build/admin.js:978 assets/build/admin.js:986 assets/build/admin.js:988 src/Admin/PrivacyPolicy.php:26 src/Checkout/DeliveryOptionsRenderer.php:300
+#: assets/build/admin.js:978 assets/build/admin.js:986 assets/build/admin.js:988 src/Admin/PrivacyPolicy.php:26 src/Checkout/DeliveryOptionsRenderer.php:270
 msgid "Dagdeel"
 msgstr ""
 
@@ -641,7 +636,7 @@ msgid "Dagdelen"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:325
+#: src/Checkout/DeliveryOptionsRenderer.php:295
 msgid "Dagdelen voor %s"
 msgstr ""
 
@@ -1201,7 +1196,7 @@ msgid "geen"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:318
+#: src/Checkout/DeliveryOptionsRenderer.php:288
 msgid "Geen dagdelen beschikbaar voor deze datum."
 msgstr ""
 
@@ -1526,7 +1521,7 @@ msgid "Kies bezorgmoment"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:301
+#: src/Checkout/DeliveryOptionsRenderer.php:271
 msgid "Kies een beschikbaar dagdeel."
 msgstr ""
 
@@ -1811,7 +1806,7 @@ msgid "Maximum bereikt"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:366
+#: src/Checkout/DeliveryOptionsRenderer.php:336
 msgid "Meer dagdelen tonen"
 msgstr ""
 
@@ -1851,7 +1846,7 @@ msgid "Minder dagdelen tonen"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:366
+#: src/Checkout/DeliveryOptionsRenderer.php:336
 msgid "Minder tonen"
 msgstr ""
 
@@ -1888,11 +1883,6 @@ msgstr ""
 
 #: src/Checkout/DeliveryOptions.php:114
 msgid "Nederland-toeslag bezorging"
-msgstr ""
-
-
-#: src/Checkout/DeliveryOptionsRenderer.php:287
-msgid "Niet beschikbaar"
 msgstr ""
 
 
@@ -3403,7 +3393,7 @@ msgid "Volg je bestelling met Track & Trace."
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:238
+#: src/Checkout/DeliveryOptionsRenderer.php:228
 msgid "Volgende maand"
 msgstr ""
 
@@ -3443,7 +3433,7 @@ msgid "Voorbeeld A6-label"
 msgstr ""
 
 
-#: src/Checkout/DeliveryOptionsRenderer.php:236
+#: src/Checkout/DeliveryOptionsRenderer.php:226
 msgid "Vorige maand"
 msgstr ""
 
