@@ -47,6 +47,7 @@ final class OptionDefaults {
 			'checkout_delivery_rules'    => $this->delivery_rules(),
 			'checkout_delivery_time_slots' => $this->delivery_time_slots(),
 			'checkout_delivery_schedule' => $this->delivery_schedule(),
+			'checkout_delivery_hide_unavailable_dates' => true,
 			'checkout_delivery_hide_unavailable_slots' => true,
 			'checkout_delivery_netherlands_surcharge_amount' => 0.00,
 			'checkout_delivery_netherlands_evening_surcharge_amount' => 0.00,

@@ -330,6 +330,7 @@ final class OptionRepository {
 			'checkout_delivery_rules'      => $delivery_rules,
 			'checkout_delivery_time_slots' => $delivery_time_slots,
 			'checkout_delivery_schedule'   => $delivery_schedule,
+			'checkout_delivery_hide_unavailable_dates'               => $this->to_bool( $this->setting_value( $settings, $current, 'checkout_delivery_hide_unavailable_dates' ) ),
 			'checkout_delivery_hide_unavailable_slots'               => $this->to_bool( $this->setting_value( $settings, $current, 'checkout_delivery_hide_unavailable_slots' ) ),
 			'checkout_delivery_netherlands_surcharge_amount'         => $this->delivery_settings->money_amount( $this->setting_value( $settings, $current, 'checkout_delivery_netherlands_surcharge_amount' ), 0.0, 999.0, (float) $defaults['checkout_delivery_netherlands_surcharge_amount'] ),
 			'checkout_delivery_netherlands_evening_surcharge_amount' => $this->delivery_settings->money_amount( $this->setting_value( $settings, $current, 'checkout_delivery_netherlands_evening_surcharge_amount' ), 0.0, 999.0, (float) $defaults['checkout_delivery_netherlands_evening_surcharge_amount'] ),

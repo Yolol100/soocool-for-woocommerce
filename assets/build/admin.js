@@ -21,7 +21,7 @@
   var unsavedSettings = { dirty: false };
   var CONNECTION_SETTING_FIELDS = ['environment', 'test_base_url', 'production_base_url', 'api_key', 'test_api_key', 'production_api_key'];
   var MAPPING_SETTING_FIELDS = ['order_reference_prefix', 'pickup_company', 'pickup_contact_name', 'pickup_email', 'pickup_phone', 'pickup_street', 'pickup_house_number', 'pickup_postal_code', 'pickup_city', 'pickup_country', 'delivery_days_offset', 'goods_description_fallback', 'packaging_type', 'temperature_regime', 'package_width', 'package_depth', 'package_height', 'package_weight', 'missing_product_weight', 'webhook_url'];
-  var DELIVERY_SETTING_FIELDS = ['checkout_delivery_enabled', 'checkout_delivery_days_ahead', 'checkout_delivery_holidays', 'checkout_delivery_schedule', 'checkout_delivery_hide_unavailable_slots', 'checkout_delivery_netherlands_surcharge_amount', 'checkout_delivery_netherlands_evening_surcharge_amount', 'checkout_delivery_belgium_surcharge_amount', 'checkout_delivery_belgium_evening_surcharge_amount', 'checkout_delivery_fee_taxable', 'checkout_delivery_fee_tax_class'];
+  var DELIVERY_SETTING_FIELDS = ['checkout_delivery_enabled', 'checkout_delivery_days_ahead', 'checkout_delivery_holidays', 'checkout_delivery_schedule', 'checkout_delivery_hide_unavailable_dates', 'checkout_delivery_hide_unavailable_slots', 'checkout_delivery_netherlands_surcharge_amount', 'checkout_delivery_netherlands_evening_surcharge_amount', 'checkout_delivery_belgium_surcharge_amount', 'checkout_delivery_belgium_evening_surcharge_amount', 'checkout_delivery_fee_taxable', 'checkout_delivery_fee_tax_class'];
   var AUTOMATION_SETTING_FIELDS = ['allow_resubmit', 'log_retention'];
   var LABEL_SETTING_FIELDS = ['label_output'];
 
@@ -1106,7 +1106,11 @@
           el('div', { className: 'soocool-delivery-settings-list' },
             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce')), el('p', null, __('Schakel dit uit om terug te vallen op de bestaande delivery offset.', 'soocool-for-woocommerce'))),
-              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_enabled !== false, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_enabled: v }); setSettings(next); } }))
+              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_enabled !== false, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_enabled: v             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
+              el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Niet-beschikbare bezorgdatums verbergen', 'soocool-for-woocommerce')), el('p', null, __('Toon alleen beschikbare bezorgdatums. Uitgeschakeld blijven niet-beschikbare datums grijs en onselecteerbaar.', 'soocool-for-woocommerce'))),
+              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Niet-beschikbare bezorgdatums verbergen', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_hide_unavailable_dates !== false, disabled: !deliveryEnabled, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_hide_unavailable_dates: v }); setSettings(next); } }))
+            ),
+}); setSettings(next); } }))
             ),
             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Verlopen dagdelen verbergen', 'soocool-for-woocommerce')), el('p', null, __('Verbergt verlopen dagdelen voor een rustigere checkout.', 'soocool-for-woocommerce'))),

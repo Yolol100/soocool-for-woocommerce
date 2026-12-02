@@ -66,7 +66,7 @@ final class DeliverySchedule {
 
 		$now        = $this->now();
 		$today      = $now->setTime( 0, 0, 0 );
-		$days_ahead = max( 7, min( 92, absint( $settings['checkout_delivery_days_ahead'] ?? 92 ) ) );
+		$days_ahead = $this->days_ahead();
 		$last_day   = $today->modify( '+' . $days_ahead . ' days' );
 		$holidays   = $this->holiday_dates( (string) ( $settings['checkout_delivery_holidays'] ?? '' ) );
 		$rules      = $this->rules( $settings['checkout_delivery_schedule'] ?? $this->default_schedule() );
@@ -116,6 +116,21 @@ final class DeliverySchedule {
 
 		$this->available_options_cache = array_values( $options );
 		return $this->available_options_cache;
+	}
+
+	/** @return array<int, string> All dates in the configured calendar horizon. */
+	public function calendar_dates(): array {
+		$today = $this->now()->setTime( 0, 0, 0 );
+		$days_ahead = $this->days_ahead();
+		$dates = array();
+		for ( $offset = 0; $offset <= $days_ahead; $offset++ ) {
+			$dates[] = $today->modify( '+' . $offset . ' days' )->format( 'Y-m-d' );
+		}
+		return $dates;
+	}
+
+	private function days_ahead(): int {
+		return max( 7, min( 92, absint( $this->settings()['checkout_delivery_days_ahead'] ?? 92 ) ) );
 	}
 
 	public function is_valid_date( string $date ): bool {

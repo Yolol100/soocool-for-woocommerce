@@ -255,6 +255,12 @@ final class SettingsSchema {
 				'sanitize_callback' => array( $this->validator, 'sanitize_delivery_schedule_for_rest' ),
 				'validate_callback' => array( $this->validator, 'validate_delivery_schedule' ),
 			),
+			'checkout_delivery_hide_unavailable_dates' => array(
+				'type'              => 'boolean',
+				'required'          => false,
+				'sanitize_callback' => $bool,
+				'validate_callback' => $bool_validate,
+			),
 			'checkout_delivery_hide_unavailable_slots' => array(
 				'type'              => 'boolean',
 				'required'          => false,

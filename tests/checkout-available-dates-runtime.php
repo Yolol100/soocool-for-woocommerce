@@ -41,6 +41,55 @@ function soocool_available_dates_values( DOMXPath $xpath, string $query, string 
 
 // Real schedule, settings normalizer and renderer inside the existing disposable
 // WordPress + WooCommerce CI matrix. Read-only overrides; do not persist settings.
+function soocool_date_visibility_setting_runtime(): void {
+	$key = 'checkout_delivery_hide_unavailable_dates';
+	$stored = get_option( OptionRepository::OPTION_NAME );
+	$old_user = get_current_user_id();
+	$admin_ids = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+	soocool_available_dates_expect( count( $admin_ids ) === 1, 'disposable settings administrator exists' );
+	$send = static function ( string $method, array $payload = array() ): WP_REST_Response {
+		$request = new WP_REST_Request( $method, '/soocool/v1/settings' );
+		if ( 'POST' === $method ) {
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $payload ) );
+		}
+		return rest_do_request( $request );
+	};
+	try {
+		$legacy = is_array( $stored ) ? $stored : array();
+		unset( $legacy[ $key ] );
+		update_option( OptionRepository::OPTION_NAME, $legacy );
+		$repo = new OptionRepository();
+		soocool_available_dates_expect( true === $repo->all()[ $key ], 'older configuration defaults to hide unavailable dates' );
+		wp_set_current_user( 0 );
+		$denied = $send( 'POST', array( $key => false ) );
+		soocool_available_dates_expect( in_array( $denied->get_status(), array( 401, 403 ), true ), 'anonymous settings write denied' );
+		wp_set_current_user( (int) $admin_ids[0] );
+		$before = $repo->all();
+		foreach ( array( false, true, false ) as $value ) {
+			$response = $send( 'POST', array( $key => $value ) );
+			$data = $response->get_data();
+			soocool_available_dates_expect( 200 === $response->get_status() && isset( $data[ $key ] ) && $data[ $key ] === $value, 'REST saves boolean ' . ( $value ? 'true' : 'false' ) );
+			$fresh = ( new OptionRepository() )->all();
+			soocool_available_dates_expect( $fresh[ $key ] === $value && ( get_option( OptionRepository::OPTION_NAME )[ $key ] ?? null ) === $value, 'database readback and fresh repository agree' );
+			$read = $send( 'GET' );
+			soocool_available_dates_expect( 200 === $read->get_status() && $read->get_data()[ $key ] === $value, 'REST readback agrees' );
+			unset( $fresh[ $key ] );
+			$other = $before;
+			unset( $other[ $key ] );
+			soocool_available_dates_expect( $fresh === $other, 'all other normalized settings preserved' );
+		}
+		$bad = $send( 'POST', array( $key => 'not-a-boolean' ) );
+		soocool_available_dates_expect( 400 === $bad->get_status() && false === ( new OptionRepository() )->all()[ $key ], 'invalid boolean rejected without changing saved state' );
+		$unrelated = $send( 'POST', array( 'checkout_delivery_hide_unavailable_slots' => $before['checkout_delivery_hide_unavailable_slots'] ) );
+		soocool_available_dates_expect( 200 === $unrelated->get_status() && false === ( new OptionRepository() )->all()[ $key ], 'partial unrelated save preserves disabled toggle' );
+	} finally {
+		wp_set_current_user( $old_user );
+		update_option( OptionRepository::OPTION_NAME, $stored );
+	}
+	soocool_available_dates_expect( get_option( OptionRepository::OPTION_NAME ) === $stored, 'disposable settings restored' );
+}
+
 function soocool_available_dates_runtime(): void {
 	$repo = new OptionRepository();
 	$fixture = $repo->defaults();
@@ -85,6 +134,23 @@ function soocool_available_dates_runtime(): void {
 		soocool_available_dates_expect( soocool_available_dates_values( $chosen, $input . '[@checked]', 'value' ) === array( $last ), 'saved available date remains selected' );
 		soocool_available_dates_expect( $chosen->query( '//button[@data-soocool-month-next and @disabled]' )->length === 1 && $chosen->query( '//button[@data-soocool-month-prev and not(@disabled)]' )->length === 1, 'selected last month navigation boundaries' );
 		soocool_available_dates_expect( $chosen->query( '//input[@name="' . DeliveryCheckoutRequest::FIELD_TIME_SLOT . '" and @checked]' )->length === 1, 'valid saved daypart remains selected' );
+		// Turning the display switch off restores the original gray date cards,
+		// including a fully excluded month, without enabling their selection.
+		$fixture['checkout_delivery_hide_unavailable_dates'] = false;
+		$off_repo = new OptionRepository();
+		$off_schedule = new DeliverySchedule( $off_repo );
+		$off_options = $off_schedule->available_options();
+		$off = soocool_available_dates_render( $off_repo->all(), $off_schedule, $off_options );
+		$full = $off_schedule->calendar_dates();
+		soocool_available_dates_expect( count( $full ) === 93 && soocool_available_dates_values( $off, $input, 'value' ) === $full, 'switch off restores full bounded calendar' );
+		soocool_available_dates_expect( soocool_available_dates_values( $off, $input . '[not(@disabled)]', 'value' ) === $dates, 'switch off preserves exactly the same selectable dates' );
+		soocool_available_dates_expect( soocool_available_dates_values( $off, $input . '[@disabled and @aria-disabled="true"]', 'value' ) === array_values( array_diff( $full, $dates ) ), 'excluded dates remain disabled and inaccessible to submission' );
+		soocool_available_dates_expect( $off->query( $day . '[contains(@class,"is-disabled")]' )->length === count( $full ) - count( $dates ), 'gray styling restored only for excluded dates' );
+		soocool_available_dates_expect( in_array( '2027-01', soocool_available_dates_values( $off, $day, 'data-soocool-delivery-month' ), true ), 'switch off restores disabled-only month' );
+		soocool_available_dates_expect( array_column( $off_options, 'date' ) === $dates && ! $off_schedule->is_valid_date( '2026-12-24' ), 'display switch does not affect schedule validation' );
+		$invalid = soocool_available_dates_render( $off_repo->all(), $off_schedule, $off_options, '2026-12-24' );
+		soocool_available_dates_expect( $invalid->query( $input . '[@checked]' )->length === 0, 'excluded date is never checked' );
+		$fixture['checkout_delivery_hide_unavailable_dates'] = true;
 		$_POST = array( DeliveryCheckoutRequest::FIELD_DATE => '2026-12-24' );
 		$request = new DeliveryCheckoutRequest();
 		soocool_available_dates_expect( '' === $request->selected_delivery_date( $options ) && ! $schedule->is_valid_date( '2026-12-24' ), 'stale excluded selection rejected' );
@@ -116,4 +182,5 @@ function soocool_available_dates_runtime(): void {
 	soocool_available_dates_expect( get_option( OptionRepository::OPTION_NAME ) === $stored_before, 'stored configuration unchanged' );
 }
 
+soocool_date_visibility_setting_runtime();
 soocool_available_dates_runtime();
