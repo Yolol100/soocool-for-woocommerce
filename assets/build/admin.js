@@ -1106,11 +1106,11 @@
           el('div', { className: 'soocool-delivery-settings-list' },
             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce')), el('p', null, __('Schakel dit uit om terug te vallen op de bestaande delivery offset.', 'soocool-for-woocommerce'))),
-              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_enabled !== false, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_enabled: v             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
+              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_enabled !== false, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_enabled: v }); setSettings(next); } }))
+            ),
+            el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Niet-beschikbare bezorgdatums verbergen', 'soocool-for-woocommerce')), el('p', null, __('Toon alleen beschikbare bezorgdatums. Uitgeschakeld blijven niet-beschikbare datums grijs en onselecteerbaar.', 'soocool-for-woocommerce'))),
               el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Niet-beschikbare bezorgdatums verbergen', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_hide_unavailable_dates !== false, disabled: !deliveryEnabled, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_hide_unavailable_dates: v }); setSettings(next); } }))
-            ),
-}); setSettings(next); } }))
             ),
             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Verlopen dagdelen verbergen', 'soocool-for-woocommerce')), el('p', null, __('Verbergt verlopen dagdelen voor een rustigere checkout.', 'soocool-for-woocommerce'))),
