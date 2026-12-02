@@ -70,3 +70,16 @@ loading.triggerCheckoutUpdated();
 assert.equal(loading.queryCount(), 2, 'AJAX checkout fragment updates must reinitialize controls');
 
 console.log('SooCool checkout initialization and refresh regression checks passed.');
+
+// A date in another month has the hidden attribute. The normal label display
+// rule must not override it and leave invisible-month cards in the grid.
+for (const asset of ['checkout-delivery.css', 'checkout-delivery.min.css']) {
+  const css = fs.readFileSync(path.join(__dirname, '../assets/frontend', asset), 'utf8');
+  const hiddenRules = [...css.matchAll(/([^{}]+)\{([^{}]+)\}/g)];
+  assert(hiddenRules.some(([, selector, declarations]) =>
+    selector.split(',').some(s => s.trim() === '.soocool-delivery-day[hidden]') &&
+    /(?:^|;)\s*display\s*:\s*none\s*(?:;|$)/.test(declarations)
+  ), asset + ' must explicitly hide date cards from other months');
+}
+console.log('SooCool hidden date-card CSS regression checks passed.');
+
