@@ -321,7 +321,7 @@ msgid "Automatiseringsinstellingen opgeslagen."
 msgstr "Automatiseringsinstellingen opgeslagen."
 
 
-#: assets/build/admin.js:249 assets/build/admin.js:1088 src/Checkout/DeliverySchedule.php:286
+#: assets/build/admin.js:249 assets/build/admin.js:1088 src/Checkout/DeliverySchedule.php:301
 msgid "Avond"
 msgstr "Avond"
 
@@ -371,7 +371,7 @@ msgid "België-toeslag bezorging"
 msgstr "België-toeslag bezorging"
 
 
-#: src/Checkout/DeliverySchedule.php:163
+#: src/Checkout/DeliverySchedule.php:178
 msgid "Beschikbaar"
 msgstr "Beschikbaar"
 
@@ -1901,7 +1901,7 @@ msgid "Niet gesynchroniseerd"
 msgstr "Niet gesynchroniseerd"
 
 
-#: src/Checkout/DeliverySchedule.php:163
+#: src/Checkout/DeliverySchedule.php:178
 msgid "Niet meer beschikbaar"
 msgstr "Niet meer beschikbaar"
 
@@ -1946,7 +1946,7 @@ msgid "Nu synchroniseren"
 msgstr "Nu synchroniseren"
 
 
-#: assets/build/admin.js:248 src/Checkout/DeliverySchedule.php:285
+#: assets/build/admin.js:248 src/Checkout/DeliverySchedule.php:300
 msgid "Ochtend - Middag"
 msgstr "Ochtend - Middag"
 
