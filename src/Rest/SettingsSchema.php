@@ -228,6 +228,12 @@ final class SettingsSchema {
 				'sanitize_callback' => $text,
 				'validate_callback' => array( $this->validator, 'validate_holiday_dates' ),
 			),
+			'checkout_delivery_recurring_holidays' => array(
+				'type'              => 'string',
+				'required'          => false,
+				'sanitize_callback' => $text,
+				'validate_callback' => array( $this->validator, 'validate_recurring_holiday_dates' ),
+			),
 			'checkout_delivery_rules' => array(
 				'type'              => 'array',
 				'required'          => false,

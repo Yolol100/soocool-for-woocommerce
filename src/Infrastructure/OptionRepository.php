@@ -180,6 +180,10 @@ final class OptionRepository {
 
 	/** @param array<string, mixed> $settings */
 	public function update( array $settings ): bool {
+		if ( array_key_exists( 'checkout_delivery_recurring_holidays', $settings ) && null === DeliverySettingsNormalizer::recurring_holiday_dates( $settings['checkout_delivery_recurring_holidays'] ) ) {
+			return false;
+		}
+
 		$lock = $this->acquire_write_lock();
 		if ( null === $lock ) {
 			return false;
@@ -327,6 +331,7 @@ final class OptionRepository {
 			'checkout_delivery_enabled'    => $this->to_bool( $this->setting_value( $settings, $current, 'checkout_delivery_enabled' ) ),
 			'checkout_delivery_days_ahead' => max( 7, min( 92, absint( $this->setting_value( $settings, $current, 'checkout_delivery_days_ahead' ) ) ) ),
 			'checkout_delivery_holidays'   => $this->delivery_settings->sanitize_holidays( $this->setting_value( $settings, $current, 'checkout_delivery_holidays' ) ),
+			'checkout_delivery_recurring_holidays' => implode( ', ', DeliverySettingsNormalizer::recurring_holiday_dates( $this->setting_value( $settings, $current, 'checkout_delivery_recurring_holidays' ) ) ?? array() ),
 			'checkout_delivery_rules'      => $delivery_rules,
 			'checkout_delivery_time_slots' => $delivery_time_slots,
 			'checkout_delivery_schedule'   => $delivery_schedule,

@@ -182,5 +182,92 @@ function soocool_available_dates_runtime(): void {
 	soocool_available_dates_expect( get_option( OptionRepository::OPTION_NAME ) === $stored_before, 'stored configuration unchanged' );
 }
 
+function soocool_recurring_holidays_runtime(): void {
+	$key = 'checkout_delivery_recurring_holidays';
+	$stored = get_option( OptionRepository::OPTION_NAME );
+	$old_user = get_current_user_id();
+	$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+	$send = static function ( array $payload ): WP_REST_Response {
+		$request = new WP_REST_Request( 'POST', '/soocool/v1/settings' );
+		$request->set_header( 'Content-Type', 'application/json' );
+		$request->set_body( wp_json_encode( $payload ) );
+		return rest_do_request( $request );
+	};
+	try {
+		$legacy = is_array( $stored ) ? $stored : array();
+		unset( $legacy[ $key ] );
+		update_option( OptionRepository::OPTION_NAME, $legacy );
+		$before = ( new OptionRepository() )->all();
+		soocool_available_dates_expect( '' === $before[ $key ], 'annual exclusions empty by default on upgrade' );
+		wp_set_current_user( 0 );
+		soocool_available_dates_expect( in_array( $send( array( $key => '12-25' ) )->get_status(), array( 401, 403 ), true ), 'anonymous annual exclusions save denied' );
+		wp_set_current_user( (int) $admins[0] );
+		$result = $send( array( $key => '12-25, 02-29, 01-01, 12-25' ) );
+		$canonical = '01-01, 02-29, 12-25';
+		soocool_available_dates_expect( 200 === $result->get_status() && $result->get_data()[ $key ] === $canonical, 'annual dates sorted and deduplicated; leap day accepted' );
+		$fresh = ( new OptionRepository() )->all();
+		soocool_available_dates_expect( $fresh[ $key ] === $canonical && get_option( OptionRepository::OPTION_NAME )[ $key ] === $canonical, 'annual settings persisted in database' );
+		unset( $fresh[ $key ], $before[ $key ] );
+		soocool_available_dates_expect( $fresh === $before, 'all prior settings preserved by annual-date save' );
+		foreach ( array( '02-30', '04-31', '13-01', '00-10', '12-00', '2-09', '2026-12-25', '<b>12-25</b>', array( '12-25' ), 1225, str_repeat( '12-25,', 367 ), str_repeat( ' ', 5001 ) ) as $bad ) {
+			$result = $send( array( $key => $bad ) );
+			soocool_available_dates_expect( 400 === $result->get_status() && ( new OptionRepository() )->all()[ $key ] === $canonical, 'invalid annual input rejected without mutation' );
+		}
+		soocool_available_dates_expect( ! ( new OptionRepository() )->update( array( $key => '02-30' ) ) && ( new OptionRepository() )->all()[ $key ] === $canonical, 'direct invalid repository update rejected' );
+		$result = $send( array( 'checkout_delivery_hide_unavailable_dates' => $before['checkout_delivery_hide_unavailable_dates'] ) );
+		soocool_available_dates_expect( 200 === $result->get_status() && ( new OptionRepository() )->all()[ $key ] === $canonical, 'partial existing setting save retains recurring dates' );
+		$result = $send( array( $key => '' ) );
+		soocool_available_dates_expect( 200 === $result->get_status() && '' === ( new OptionRepository() )->all()[ $key ], 'clearing annual dates disables only this rule' );
+	} finally {
+		wp_set_current_user( $old_user );
+		update_option( OptionRepository::OPTION_NAME, $stored );
+	}
+	$fixture = ( new OptionRepository() )->defaults();
+	$fixture['checkout_delivery_enabled'] = true;
+	$fixture['checkout_delivery_days_ahead'] = 92;
+	$fixture['checkout_delivery_holidays'] = '2026-12-24';
+	$clock = '2026-12-02 12:00:00';
+	$override = static function () use ( &$fixture ): array { return $fixture; };
+	$now = static function () use ( &$clock ): string { return $clock; };
+	$old_post = $_POST;
+	add_filter( 'pre_option_' . OptionRepository::OPTION_NAME, $override );
+	add_filter( 'soocool_delivery_schedule_now', $now );
+	try {
+		foreach ( array( '2026-12-02 12:00:00' => '2026-12-03', '2029-11-30 12:00:00' => '2029-12-03' ) as $time => $target ) {
+			$clock = $time;
+			$fixture[ $key ] = '';
+			$fixture['checkout_delivery_hide_unavailable_dates'] = true;
+			$baseline = array_column( ( new DeliverySchedule( new OptionRepository() ) )->available_options(), 'date' );
+			soocool_available_dates_expect( in_array( $target, $baseline, true ), 'annual fixture has a selectable date in each tested year' );
+			$fixture[ $key ] = '12-03, 01-02, 02-29, 12-24';
+			$repo = new OptionRepository();
+			$schedule = new DeliverySchedule( $repo );
+			$options = $schedule->available_options();
+			$expected = array_values( array_filter( $baseline, static fn ( string $date ): bool => ! in_array( substr( $date, 5 ), array( '12-03', '01-02', '02-29', '12-24' ), true ) ) );
+			soocool_available_dates_expect( array_column( $options, 'date' ) === $expected && count( $expected ) < count( $baseline ), 'annual dates excluded exactly without changing any other available day' );
+			soocool_available_dates_expect( ! $schedule->is_valid_date( $target ) && array() === $schedule->available_time_slots_for_date( $target ), 'blocked annual date and dayparts rejected server-side' );
+			$_POST = array( DeliveryCheckoutRequest::FIELD_DATE => $target );
+			soocool_available_dates_expect( '' === ( new DeliveryCheckoutRequest() )->selected_delivery_date( $options ), 'stale annual selection rejected' );
+			$input = '//input[@name="' . DeliveryCheckoutRequest::FIELD_DATE . '"]';
+			$xpath = soocool_available_dates_render( $repo->all(), $schedule, $options );
+			soocool_available_dates_expect( soocool_available_dates_values( $xpath, $input, 'value' ) === $expected, 'hidden mode omits annual blocked cards' );
+			$fixture['checkout_delivery_hide_unavailable_dates'] = false;
+			$repo = new OptionRepository();
+			$schedule = new DeliverySchedule( $repo );
+			$xpath = soocool_available_dates_render( $repo->all(), $schedule, $schedule->available_options(), $target );
+			soocool_available_dates_expect( $xpath->query( $input . '[@value="' . $target . '" and @disabled and not(@checked)]' )->length === 1, 'gray mode shows annual blocked date disabled' );
+			soocool_available_dates_expect( soocool_available_dates_values( $xpath, $input . '[not(@disabled)]', 'value' ) === $expected, 'annual dates compose with existing visibility switch' );
+			$fixture[ $key ] = '';
+			soocool_available_dates_expect( array_column( ( new DeliverySchedule( new OptionRepository() ) )->available_options(), 'date' ) === $baseline, 'cleared annual rule restores original schedule' );
+		}
+	} finally {
+		remove_filter( 'pre_option_' . OptionRepository::OPTION_NAME, $override );
+		remove_filter( 'soocool_delivery_schedule_now', $now );
+		$_POST = $old_post;
+	}
+	soocool_available_dates_expect( get_option( OptionRepository::OPTION_NAME ) === $stored, 'annual-date test restores fixture settings' );
+}
+
 soocool_date_visibility_setting_runtime();
 soocool_available_dates_runtime();
+soocool_recurring_holidays_runtime();

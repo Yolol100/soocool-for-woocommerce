@@ -51,17 +51,17 @@ msgid "%s - niet beschikbaar"
 msgstr ""
 
 
-#: assets/build/admin.js:1120
+#: assets/build/admin.js:1134
 msgid "7–92 dagen zichtbaar in checkout."
 msgstr ""
 
 
-#: assets/build/admin.js:1212
+#: assets/build/admin.js:1230
 msgid "A4 — meerdere labels gebundeld"
 msgstr ""
 
 
-#: assets/build/admin.js:1212
+#: assets/build/admin.js:1230
 msgid "A6 — één label per PDF"
 msgstr ""
 
@@ -71,82 +71,82 @@ msgid "Aangemaakt"
 msgstr ""
 
 
-#: assets/build/admin.js:352
+#: assets/build/admin.js:364
 msgid "Aangepaste callback-URL"
 msgstr ""
 
 
-#: assets/build/admin.js:1120 assets/build/admin.js:1121
+#: assets/build/admin.js:1134 assets/build/admin.js:1135
 msgid "Aantal dagen vooruit tonen"
 msgstr ""
 
 
-#: assets/build/admin.js:1182
+#: assets/build/admin.js:1200
 msgid "Aantal logregels bewaren"
 msgstr ""
 
 
-#: assets/build/admin.js:1291
+#: assets/build/admin.js:1309
 msgid "Aanvraagpad"
 msgstr ""
 
 
-#: assets/build/admin.js:1272
+#: assets/build/admin.js:1290
 msgid "Actie"
 msgstr ""
 
 
-#: assets/build/admin.js:691 assets/build/admin.js:1027 assets/build/admin.js:1076 assets/build/admin.js:1084 assets/build/admin.js:1174 src/Admin/OrderStatusPresenter.php:60
+#: assets/build/admin.js:703 assets/build/admin.js:1041 assets/build/admin.js:1090 assets/build/admin.js:1098 assets/build/admin.js:1192 src/Admin/OrderStatusPresenter.php:60
 msgid "Actief"
 msgstr ""
 
 
-#: assets/build/admin.js:598
+#: assets/build/admin.js:610
 msgid "Actief: deze key wordt gebruikt voor productieaanvragen."
 msgstr ""
 
 
-#: assets/build/admin.js:597
+#: assets/build/admin.js:609
 msgid "Actief: deze key wordt gebruikt voor testaanvragen."
 msgstr ""
 
 
-#: assets/build/admin.js:1024
+#: assets/build/admin.js:1038
 msgid "actieve dagdelen"
 msgstr ""
 
 
-#: assets/build/admin.js:353
+#: assets/build/admin.js:365
 msgid "Actieve webhook-URL"
 msgstr ""
 
 
-#: assets/build/admin.js:1108 assets/build/admin.js:1109
+#: assets/build/admin.js:1122 assets/build/admin.js:1123
 msgid "Activeer bezorgkeuze in de checkout"
 msgstr ""
 
 
-#: assets/build/admin.js:955
+#: assets/build/admin.js:969
 msgid "Activeer minimaal één bezorgdag."
 msgstr ""
 
 
-#: assets/build/admin.js:972
+#: assets/build/admin.js:986
 msgid "activeer minimaal één dagdeel."
 msgstr ""
 
 
-#: assets/build/admin.js:1496 assets/build/admin.js:1549
+#: assets/build/admin.js:1514 assets/build/admin.js:1567
 msgid "Activiteitenlogs"
 msgstr ""
 
 
-#: assets/build/admin.js:1533
+#: assets/build/admin.js:1551
 msgid "Activiteitenlogs laden…"
 msgstr ""
 
 
-#: assets/build/admin.js:698
+#: assets/build/admin.js:710
 msgid "Adres, datums en tijdvensters voor de ophaaltaak."
 msgstr ""
 
@@ -161,47 +161,47 @@ msgid "Afhankelijk van de instellingen en orderinhoud kan dit bestaan uit naam v
 msgstr ""
 
 
-#: assets/build/admin.js:702
+#: assets/build/admin.js:714
 msgid "Afzender"
 msgstr ""
 
 
-#: assets/build/admin.js:698
+#: assets/build/admin.js:710
 msgid "Afzender en planning"
 msgstr ""
 
 
-#: assets/build/admin.js:1105
+#: assets/build/admin.js:1119
 msgid "Algemene instellingen"
 msgstr ""
 
 
-#: assets/build/admin.js:1539
+#: assets/build/admin.js:1557
 msgid "Alle activiteitenlogs wissen"
 msgstr ""
 
 
-#: assets/build/admin.js:1096
+#: assets/build/admin.js:1110
 msgid "Alle dagdelen tonen"
 msgstr ""
 
 
-#: assets/build/admin.js:1529
+#: assets/build/admin.js:1547
 msgid "Alle logs wissen"
 msgstr ""
 
 
-#: assets/build/admin.js:1008
+#: assets/build/admin.js:1022
 msgid "Alle weekdagen toegevoegd"
 msgstr ""
 
 
-#: assets/build/admin.js:813
+#: assets/build/admin.js:825
 msgid "Alle weekdagen zijn al toegevoegd."
 msgstr ""
 
 
-#: assets/build/admin.js:1508
+#: assets/build/admin.js:1526
 msgid "Alleen fouten"
 msgstr ""
 
@@ -211,27 +211,27 @@ msgid "Alleen geldige bezorgmomenten met een actief dagdeel kunnen worden opgesl
 msgstr ""
 
 
-#: assets/build/admin.js:1508
+#: assets/build/admin.js:1526
 msgid "Alleen info"
 msgstr ""
 
 
-#: assets/build/admin.js:720
+#: assets/build/admin.js:732
 msgid "Alleen voor orders zonder gekozen bezorgdatum. De ophaaldatum wordt automatisch bepaald als de laatste geldige SooCool-ophaaldag vóór de fallback-bezorgdatum."
 msgstr ""
 
 
-#: assets/build/admin.js:729
+#: assets/build/admin.js:741
 msgid "Alleen voor orders zonder gekozen bezorgmoment."
 msgstr ""
 
 
-#: assets/build/admin.js:1508
+#: assets/build/admin.js:1526
 msgid "Alles"
 msgstr ""
 
 
-#: assets/build/admin.js:267 src/Admin/OrderActionConfirmScript.php:39
+#: assets/build/admin.js:279 src/Admin/OrderActionConfirmScript.php:39
 msgid "Annuleren"
 msgstr ""
 
@@ -241,17 +241,17 @@ msgid "API-context gewijzigd"
 msgstr ""
 
 
-#: assets/build/admin.js:1290
+#: assets/build/admin.js:1308
 msgid "API-host"
 msgstr ""
 
 
-#: assets/build/admin.js:608
+#: assets/build/admin.js:620
 msgid "API-instellingen opgeslagen."
 msgstr ""
 
 
-#: assets/build/admin.js:1285
+#: assets/build/admin.js:1303
 msgid "API-key aanwezig"
 msgstr ""
 
@@ -261,27 +261,27 @@ msgid "API-key geconfigureerd"
 msgstr ""
 
 
-#: assets/build/admin.js:1286
+#: assets/build/admin.js:1304
 msgid "API-keybron"
 msgstr ""
 
 
-#: assets/build/admin.js:1288
+#: assets/build/admin.js:1306
 msgid "API-keylengte"
 msgstr ""
 
 
-#: assets/build/admin.js:1287
+#: assets/build/admin.js:1305
 msgid "API-keystatus"
 msgstr ""
 
 
-#: assets/build/admin.js:526 assets/build/admin.js:579
+#: assets/build/admin.js:538 assets/build/admin.js:591
 msgid "API-koppeling"
 msgstr ""
 
 
-#: assets/build/admin.js:1274
+#: assets/build/admin.js:1292
 msgid "API-route"
 msgstr ""
 
@@ -296,72 +296,72 @@ msgid "Automatische SooCool-herpoging %1$d van %2$d stond al ingepland. Laatste 
 msgstr ""
 
 
-#: assets/build/admin.js:1173
+#: assets/build/admin.js:1191
 msgid "Automatische SooCool-synchronisatie"
 msgstr ""
 
 
-#: assets/build/admin.js:1165 assets/build/admin.js:1168
+#: assets/build/admin.js:1183 assets/build/admin.js:1186
 msgid "Automatische synchronisatie is vast actief; beheer hier alleen herstel en logonderhoud."
 msgstr ""
 
 
-#: assets/build/admin.js:1165 assets/build/admin.js:1168 assets/build/admin.js:1547
+#: assets/build/admin.js:1183 assets/build/admin.js:1186 assets/build/admin.js:1565
 msgid "Automatisering"
 msgstr ""
 
 
-#: assets/build/admin.js:1194
+#: assets/build/admin.js:1212
 msgid "Automatisering opslaan"
 msgstr ""
 
 
-#: assets/build/admin.js:1194
+#: assets/build/admin.js:1212
 msgid "Automatiseringsinstellingen opgeslagen."
 msgstr ""
 
 
-#: assets/build/admin.js:249 assets/build/admin.js:1088 src/Checkout/DeliverySchedule.php:301
+#: assets/build/admin.js:261 assets/build/admin.js:1102 src/Checkout/DeliverySchedule.php:303
 msgid "Avond"
 msgstr ""
 
 
-#: assets/build/admin.js:1141 src/Checkout/DeliveryOptions.php:153
+#: assets/build/admin.js:1159 src/Checkout/DeliveryOptions.php:153
 msgid "Avondtoeslag België"
 msgstr ""
 
 
-#: assets/build/admin.js:1135 src/Checkout/DeliveryOptions.php:128
+#: assets/build/admin.js:1153 src/Checkout/DeliveryOptions.php:128
 msgid "Avondtoeslag Nederland"
 msgstr ""
 
 
-#: assets/build/admin.js:704
+#: assets/build/admin.js:716
 msgid "Bedrijfsnaam"
 msgstr ""
 
 
-#: assets/build/admin.js:1165 assets/build/admin.js:1168
+#: assets/build/admin.js:1183 assets/build/admin.js:1186
 msgid "Beheer"
 msgstr ""
 
 
-#: assets/build/admin.js:638 assets/build/admin.js:681
+#: assets/build/admin.js:650 assets/build/admin.js:693
 msgid "Beheer de dagelijkse ordergegevens. Technische en zelden gewijzigde opties staan ingeklapt."
 msgstr ""
 
 
-#: assets/build/admin.js:778
+#: assets/build/admin.js:790
 msgid "Beheer per bezorgdag de cut-off en dagdelen voor classic checkout en de Blocks-adapter."
 msgstr ""
 
 
-#: assets/build/admin.js:1146
+#: assets/build/admin.js:1164
 msgid "Belastingklasse voor bezorgtoeslagen"
 msgstr ""
 
 
-#: assets/build/admin.js:1138 src/Checkout/DeliveryOptionsRenderer.php:75
+#: assets/build/admin.js:1156 src/Checkout/DeliveryOptionsRenderer.php:75
 msgid "België"
 msgstr ""
 
@@ -371,7 +371,7 @@ msgid "België-toeslag bezorging"
 msgstr ""
 
 
-#: src/Checkout/DeliverySchedule.php:178
+#: src/Checkout/DeliverySchedule.php:180
 msgid "Beschikbaar"
 msgstr ""
 
@@ -406,22 +406,22 @@ msgid "Bestel vóór %s voor de eerstvolgende bezorgdag."
 msgstr ""
 
 
-#: assets/build/admin.js:1023
+#: assets/build/admin.js:1037
 msgid "Bestelbaar t/m"
 msgstr ""
 
 
-#: assets/build/admin.js:740
+#: assets/build/admin.js:752
 msgid "Bevroren"
 msgstr ""
 
 
-#: assets/build/admin.js:1079
+#: assets/build/admin.js:1093
 msgid "Bewerk dagdeel"
 msgstr ""
 
 
-#: assets/build/admin.js:1029 assets/build/admin.js:1079
+#: assets/build/admin.js:1043 assets/build/admin.js:1093
 msgid "Bewerken"
 msgstr ""
 
@@ -436,17 +436,17 @@ msgid "Bezorgd"
 msgstr ""
 
 
-#: assets/build/admin.js:1037 assets/build/admin.js:1038 src/Admin/PrivacyPolicy.php:23
+#: assets/build/admin.js:1051 assets/build/admin.js:1052 src/Admin/PrivacyPolicy.php:23
 msgid "Bezorgdag"
 msgstr ""
 
 
-#: assets/build/admin.js:1008
+#: assets/build/admin.js:1022
 msgid "Bezorgdag toevoegen"
 msgstr ""
 
 
-#: assets/build/admin.js:1546
+#: assets/build/admin.js:1564
 msgid "Bezorgdagen"
 msgstr ""
 
@@ -486,27 +486,27 @@ msgid "Bezorgmoment bijwerken"
 msgstr ""
 
 
-#: assets/build/admin.js:778 assets/build/admin.js:999 assets/build/admin.js:1006
+#: assets/build/admin.js:790 assets/build/admin.js:1013 assets/build/admin.js:1020
 msgid "Bezorgschema"
 msgstr ""
 
 
-#: assets/build/admin.js:1153
+#: assets/build/admin.js:1171
 msgid "Bezorgschema opgeslagen."
 msgstr ""
 
 
-#: assets/build/admin.js:1153
+#: assets/build/admin.js:1171
 msgid "Bezorgschema opslaan"
 msgstr ""
 
 
-#: assets/build/admin.js:1129
+#: assets/build/admin.js:1147
 msgid "Bezorgtoeslagen"
 msgstr ""
 
 
-#: assets/build/admin.js:1145
+#: assets/build/admin.js:1163
 msgid "Bezorgtoeslagen zijn belastbaar"
 msgstr ""
 
@@ -526,17 +526,17 @@ msgid "Bij API-verzoeken bevat de technische HTTP User-Agent de pluginversie en 
 msgstr ""
 
 
-#: assets/build/admin.js:695
+#: assets/build/admin.js:707
 msgid "Bijvoorbeeld test. Het scheidingsteken wordt automatisch toegevoegd; laat leeg voor het normale ordernummer."
 msgstr ""
 
 
-#: assets/build/admin.js:745
+#: assets/build/admin.js:757
 msgid "Breedte (cm)"
 msgstr ""
 
 
-#: assets/build/admin.js:778 assets/build/admin.js:999
+#: assets/build/admin.js:790 assets/build/admin.js:1013
 msgid "Checkout"
 msgstr ""
 
@@ -576,22 +576,22 @@ msgid "Checkoutpagina of checkoutmodus kon niet worden vastgesteld"
 msgstr ""
 
 
-#: assets/build/admin.js:705
+#: assets/build/admin.js:717
 msgid "Contactpersoon"
 msgstr ""
 
 
-#: assets/build/admin.js:1283
+#: assets/build/admin.js:1301
 msgid "Content-Type"
 msgstr ""
 
 
-#: assets/build/admin.js:957
+#: assets/build/admin.js:971
 msgid "Controleer de bezorgtoeslagen: gebruik een bedrag tussen € 0 en € 999 met maximaal twee decimalen."
 msgstr ""
 
 
-#: assets/build/admin.js:582 assets/build/admin.js:684
+#: assets/build/admin.js:594 assets/build/admin.js:696
 msgid "Controleer de instellingen:"
 msgstr ""
 
@@ -601,42 +601,42 @@ msgid "Controleer Gewicht en Aantal van de geselecteerde productvariatie. De waa
 msgstr ""
 
 
-#: assets/build/admin.js:1002
+#: assets/build/admin.js:1016
 msgid "Controleer het bezorgschema:"
 msgstr ""
 
 
-#: assets/build/admin.js:386
+#: assets/build/admin.js:398
 msgid "Controleer na afloop de activiteitenlogs en ordernotities. Bestaande geplande taken worden niet dubbel toegevoegd."
 msgstr ""
 
 
-#: assets/build/admin.js:1077 assets/build/admin.js:1092
+#: assets/build/admin.js:1091 assets/build/admin.js:1106
 msgid "Cut-off"
 msgstr ""
 
 
-#: assets/build/admin.js:1041 assets/build/admin.js:1042
+#: assets/build/admin.js:1055 assets/build/admin.js:1056
 msgid "Cut-off dag"
 msgstr ""
 
 
-#: assets/build/admin.js:1045 assets/build/admin.js:1046
+#: assets/build/admin.js:1059 assets/build/admin.js:1060
 msgid "Cut-off tijd"
 msgstr ""
 
 
-#: assets/build/admin.js:978 assets/build/admin.js:986 assets/build/admin.js:988 src/Admin/PrivacyPolicy.php:26 src/Checkout/DeliveryOptionsRenderer.php:302
+#: assets/build/admin.js:992 assets/build/admin.js:1000 assets/build/admin.js:1002 src/Admin/PrivacyPolicy.php:26 src/Checkout/DeliveryOptionsRenderer.php:302
 msgid "Dagdeel"
 msgstr ""
 
 
-#: assets/build/admin.js:1059
+#: assets/build/admin.js:1073
 msgid "Dagdeel toevoegen"
 msgstr ""
 
 
-#: assets/build/admin.js:1056
+#: assets/build/admin.js:1070
 msgid "Dagdelen"
 msgstr ""
 
@@ -646,12 +646,12 @@ msgid "Dagdelen voor %s"
 msgstr ""
 
 
-#: assets/build/admin.js:679
+#: assets/build/admin.js:691
 msgid "De aangepaste webhook-URL moet leeg zijn of een geldige HTTPS-URL zonder gebruikersnaam of wachtwoord."
 msgstr ""
 
 
-#: assets/build/admin.js:594
+#: assets/build/admin.js:606
 msgid "De actieve omgeving bepaalt automatisch welke API-key en basis-URL gebruikt worden."
 msgstr ""
 
@@ -666,12 +666,12 @@ msgid "De API is bereikbaar, maar de ping-respons wijkt af van het verwachte Soo
 msgstr ""
 
 
-#: assets/build/admin.js:567
+#: assets/build/admin.js:579
 msgid "De API is bereikbaar, maar de ping-respons wijkt af van het verwachte SooCool-contract. Controleer dit vóór productiegebruik."
 msgstr ""
 
 
-#: assets/build/admin.js:547 assets/build/admin.js:624
+#: assets/build/admin.js:559 assets/build/admin.js:636
 msgid "De API-keyconstante in wp-config.php blijft actief."
 msgstr ""
 
@@ -686,22 +686,22 @@ msgid "De begindatum van het logfilter mag niet na de einddatum liggen."
 msgstr ""
 
 
-#: assets/build/admin.js:1148
+#: assets/build/admin.js:1166
 msgid "De checkout toont automatisch een Nederlandse toelichting wanneer voor het gekozen land of dagdeel een toeslag geldt. Bij een gekozen WooCommerce gratis-verzendmethode worden SooCool-bezorgtoeslagen niet toegevoegd."
 msgstr ""
 
 
-#: assets/build/admin.js:988
+#: assets/build/admin.js:1002
 msgid "de cut-offtijd mag niet na de eindtijd liggen."
 msgstr ""
 
 
-#: assets/build/admin.js:978
+#: assets/build/admin.js:992
 msgid "de eindtijd moet na de starttijd liggen."
 msgstr ""
 
 
-#: assets/build/admin.js:667
+#: assets/build/admin.js:679
 msgid "De fallback-bezorgdatum-offset moet een heel getal tussen 1 en 30 dagen zijn."
 msgstr ""
 
@@ -726,27 +726,27 @@ msgid "De huidige SooCool-status staat annulering via de plugin niet toe. Contro
 msgstr ""
 
 
-#: assets/build/admin.js:373
+#: assets/build/admin.js:385
 msgid "De huidige token werkt daarna direct niet meer."
 msgstr ""
 
 
-#: assets/build/admin.js:1478
+#: assets/build/admin.js:1496
 msgid "De logexport stopte omdat de server geen volgende resultaten teruggaf."
 msgstr ""
 
 
-#: assets/build/admin.js:1332
+#: assets/build/admin.js:1350
 msgid "De normale dubbele-ordercontrole blijft actief. Geforceerd opnieuw versturen wordt niet gebruikt."
 msgstr ""
 
 
-#: assets/build/admin.js:520 assets/build/admin.js:535 src/Rest/SettingsValidator.php:48
+#: assets/build/admin.js:532 assets/build/admin.js:547 src/Rest/SettingsValidator.php:49
 msgid "De opgeslagen API-key is ongeldig of bevat nog een gemaskeerde waarde. Plak de echte SooCool API-key en sla opnieuw op."
 msgstr ""
 
 
-#: assets/build/admin.js:545
+#: assets/build/admin.js:557
 msgid "De opgeslagen API-key is verwijderd."
 msgstr ""
 
@@ -781,12 +781,12 @@ msgid "De plugin bewaart API-koppelingsinstellingen en een webhookgeheim in Word
 msgstr ""
 
 
-#: assets/build/admin.js:386
+#: assets/build/admin.js:398
 msgid "De plugin plant maximaal 200 mislukte orders in voor verwerking op de achtergrond."
 msgstr ""
 
 
-#: assets/build/admin.js:530
+#: assets/build/admin.js:542
 msgid "De productie-API-URL moet een veilige HTTPS-basis-URL zonder pad, query of afwijkende poort zijn."
 msgstr ""
 
@@ -796,7 +796,7 @@ msgid "De site-eigenaar blijft verantwoordelijk voor het beschrijven van de SooC
 msgstr ""
 
 
-#: assets/build/admin.js:1249
+#: assets/build/admin.js:1267
 msgid "De SooCool API gaf een fout terug."
 msgstr ""
 
@@ -811,17 +811,17 @@ msgid "De SooCool API heeft tijdelijk een snelheidslimiet ingesteld. Het label k
 msgstr ""
 
 
-#: assets/build/admin.js:1247
+#: assets/build/admin.js:1265
 msgid "De SooCool API-aanvraag is mislukt."
 msgstr ""
 
 
-#: assets/build/admin.js:1246
+#: assets/build/admin.js:1264
 msgid "De SooCool API-key ontbreekt of is ongeldig."
 msgstr ""
 
 
-#: assets/build/admin.js:1248
+#: assets/build/admin.js:1266
 msgid "De SooCool API-respons overschreed de ingestelde limiet."
 msgstr ""
 
@@ -846,12 +846,12 @@ msgid "De synchronisatie duurde te lang. Controleer de orderstatus en probeer op
 msgstr ""
 
 
-#: assets/build/admin.js:529
+#: assets/build/admin.js:541
 msgid "De test-API-URL moet een veilige HTTPS-basis-URL zonder pad, query of afwijkende poort zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:371
+#: assets/build/admin.js:383
 msgid "De token wordt na 60 seconden automatisch verborgen."
 msgstr ""
 
@@ -876,12 +876,12 @@ msgid "De WooCommerce-order is nog niet beschikbaar. Probeer de webhook later op
 msgstr ""
 
 
-#: assets/build/admin.js:1373
+#: assets/build/admin.js:1391
 msgid "Details kopiëren"
 msgstr ""
 
 
-#: assets/build/admin.js:516
+#: assets/build/admin.js:528
 msgid "Deze API-key wordt beheerd via SOOCOOL_API_KEY in wp-config.php."
 msgstr ""
 
@@ -891,7 +891,7 @@ msgid "Deze bezorgdag is niet meer beschikbaar. Kies een nieuwe bezorgdag."
 msgstr ""
 
 
-#: assets/build/admin.js:965
+#: assets/build/admin.js:979
 msgid "deze bezorgdag komt meer dan één keer voor."
 msgstr ""
 
@@ -921,12 +921,12 @@ msgid "Deze SooCool webhook-delivery wordt al verwerkt."
 msgstr ""
 
 
-#: assets/build/admin.js:746
+#: assets/build/admin.js:758
 msgid "Diepte (cm)"
 msgstr ""
 
 
-#: assets/build/admin.js:240
+#: assets/build/admin.js:252
 msgid "Dinsdag"
 msgstr ""
 
@@ -971,7 +971,7 @@ msgid "Dit verstuurt deze WooCommerce-order naar SooCool en kan daar een nieuwe 
 msgstr ""
 
 
-#: assets/build/admin.js:1539
+#: assets/build/admin.js:1557
 msgid "Dit verwijdert alle lokaal opgeslagen SooCool-logregels permanent."
 msgstr ""
 
@@ -981,12 +981,12 @@ msgid "Dit werkt de bestaande SooCool-order bij met de huidige WooCommerce-order
 msgstr ""
 
 
-#: assets/build/admin.js:242
+#: assets/build/admin.js:254
 msgid "Donderdag"
 msgstr ""
 
 
-#: assets/build/admin.js:268 src/Admin/OrderActionConfirmScript.php:40
+#: assets/build/admin.js:280 src/Admin/OrderActionConfirmScript.php:40
 msgid "Doorgaan"
 msgstr ""
 
@@ -1006,12 +1006,12 @@ msgid "Dubbele SooCool webhook-delivery."
 msgstr ""
 
 
-#: assets/build/admin.js:1280
+#: assets/build/admin.js:1298
 msgid "Duur (ms)"
 msgstr ""
 
 
-#: assets/build/admin.js:706
+#: assets/build/admin.js:718
 msgid "E-mailadres"
 msgstr ""
 
@@ -1026,7 +1026,7 @@ msgid "Een SooCool-goederen-ID voor de bulkdownload is ongeldig."
 msgstr ""
 
 
-#: assets/build/admin.js:1006
+#: assets/build/admin.js:1020
 msgid "Elke bezorgdag beheert een eigen cut-off en één of meer aanpasbare dagdelen."
 msgstr ""
 
@@ -1091,52 +1091,52 @@ msgid "Eén of meer geselecteerde orders zijn niet teruggevonden in de actieve S
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:272
+#: src/Rest/SettingsValidator.php:278
 msgid "Eén of meer SooCool-instellingen bevatten te veel tekens."
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:31
+#: src/Rest/SettingsValidator.php:32
 msgid "Eén of meer SooCool-instellingen hebben een ongeldig gegevenstype."
 msgstr ""
 
 
-#: assets/build/admin.js:720
+#: assets/build/admin.js:732
 msgid "Fallback bezorgdatum-offset in dagen"
 msgstr ""
 
 
-#: assets/build/admin.js:727
+#: assets/build/admin.js:739
 msgid "Fallback bezorgvenster (levering)"
 msgstr ""
 
 
-#: assets/build/admin.js:738
+#: assets/build/admin.js:750
 msgid "Fallback goederenomschrijving"
 msgstr ""
 
 
-#: assets/build/admin.js:751
+#: assets/build/admin.js:763
 msgid "Fallbackgewicht bij ontbrekend productgewicht (gram)"
 msgstr ""
 
 
-#: assets/build/admin.js:736
+#: assets/build/admin.js:748
 msgid "Fallbacks en pakketwaarden die meestal eenmalig worden ingesteld."
 msgstr ""
 
 
-#: assets/build/admin.js:1525
+#: assets/build/admin.js:1543
 msgid "Filters wissen"
 msgstr ""
 
 
-#: assets/build/admin.js:1351
+#: assets/build/admin.js:1369
 msgid "Fout"
 msgstr ""
 
 
-#: assets/build/admin.js:1279 src/Admin/OrderListColumn.php:127
+#: assets/build/admin.js:1297 src/Admin/OrderListColumn.php:127
 msgid "Foutdetail"
 msgstr ""
 
@@ -1151,22 +1151,22 @@ msgid "Geannuleerd"
 msgstr ""
 
 
-#: assets/build/admin.js:1124 assets/build/admin.js:1125
+#: assets/build/admin.js:1138 assets/build/admin.js:1139
 msgid "Geblokkeerde datums / feestdagen"
 msgstr ""
 
 
-#: assets/build/admin.js:707
+#: assets/build/admin.js:719
 msgid "Gebruik 10 tot 15 cijfers; spaties, haakjes, streepjes en een + of 00-landcode zijn toegestaan."
 msgstr ""
 
 
-#: assets/build/admin.js:739
+#: assets/build/admin.js:751
 msgid "Gebruik alleen de door SooCool afgesproken technische sleutel. Standaard: box."
 msgstr ""
 
 
-#: assets/build/admin.js:712
+#: assets/build/admin.js:724
 msgid "Gebruik de ISO-landcode met twee letters, bijvoorbeeld NL of BE."
 msgstr ""
 
@@ -1176,22 +1176,27 @@ msgid "Gebruik de WooCommerce bulkactie of een order-specifieke SooCool labellin
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:66
+#: assets/build/admin.js:965 src/Rest/SettingsValidator.php:71
+msgid "Gebruik geldige jaarlijks terugkerende datums in MM-DD (maand-dag), gescheiden door komma’s."
+msgstr ""
+
+
+#: src/Rest/SettingsValidator.php:67
 msgid "Gebruik voor feestdagen geldige datums in het formaat JJJJ-MM-DD, gescheiden door komma’s."
 msgstr ""
 
 
-#: assets/build/admin.js:951
+#: assets/build/admin.js:964
 msgid "Gebruik voor geblokkeerde datums geldige datums in het formaat JJJJ-MM-DD."
 msgstr ""
 
 
-#: assets/build/admin.js:663
+#: assets/build/admin.js:675
 msgid "Gebruik voor het ophaalland een ISO-landcode van twee letters."
 msgstr ""
 
 
-#: assets/build/admin.js:977
+#: assets/build/admin.js:991
 msgid "geef ieder dagdeel een label van maximaal 80 tekens."
 msgstr ""
 
@@ -1216,7 +1221,7 @@ msgid "Geen geldige orders of SooCool-goederen-ID’s opgegeven voor de bulkdown
 msgstr ""
 
 
-#: assets/build/admin.js:1336
+#: assets/build/admin.js:1354
 msgid "Geen logs gevonden voor deze filters."
 msgstr ""
 
@@ -1231,22 +1236,22 @@ msgid "Geen SooCool-goederen-ID’s gevonden voor de geselecteerde orders."
 msgstr ""
 
 
-#: assets/build/admin.js:1486
+#: assets/build/admin.js:1504
 msgid "gefilterde logregels geëxporteerd."
 msgstr ""
 
 
-#: assets/build/admin.js:1528
+#: assets/build/admin.js:1546
 msgid "Gefilterde logs exporteren"
 msgstr ""
 
 
-#: assets/build/admin.js:1498
+#: assets/build/admin.js:1516
 msgid "Geheime waarden en volledige aanvragen worden niet gelogd. Controleer definitieve details in ordernotities en het SooCool-portaal."
 msgstr ""
 
 
-#: assets/build/admin.js:740
+#: assets/build/admin.js:752
 msgid "Gekoeld"
 msgstr ""
 
@@ -1286,17 +1291,17 @@ msgid "Gereed"
 msgstr ""
 
 
-#: assets/build/admin.js:1213
+#: assets/build/admin.js:1231
 msgid "Geschikt voor gewone A4-printers en gebundelde labeldownloads."
 msgstr ""
 
 
-#: assets/build/admin.js:1213
+#: assets/build/admin.js:1231
 msgid "Geschikt voor thermische A6-labelprinters en één label per download."
 msgstr ""
 
 
-#: assets/build/admin.js:1175
+#: assets/build/admin.js:1193
 msgid "Geschikte bezorgorders worden direct na orderaanmaak op de achtergrond ingepland. Statusovergangen blijven als veilige fallback actief."
 msgstr ""
 
@@ -1311,17 +1316,17 @@ msgid "Gewenste ophaaltijdsvenster"
 msgstr ""
 
 
-#: assets/build/admin.js:736
+#: assets/build/admin.js:748
 msgid "Goederen en verpakking"
 msgstr ""
 
 
-#: assets/build/admin.js:1254
+#: assets/build/admin.js:1272
 msgid "Goederenlabel kon niet aan de beheerderse-mail worden toegevoegd."
 msgstr ""
 
 
-#: assets/build/admin.js:1179
+#: assets/build/admin.js:1197
 msgid "Handmatig opnieuw synchroniseren van gekoppelde orders toestaan"
 msgstr ""
 
@@ -1331,27 +1336,27 @@ msgid "Handmatig opnieuw versturen is uitgeschakeld in de SooCool-instellingen."
 msgstr ""
 
 
-#: assets/build/admin.js:1193
+#: assets/build/admin.js:1211
 msgid "Handmatig versturen blijft beschikbaar vanuit het WooCommerce orderscherm."
 msgstr ""
 
 
-#: assets/build/admin.js:383
+#: assets/build/admin.js:395
 msgid "Hersynchronisatie gestart."
 msgstr ""
 
 
-#: assets/build/admin.js:386
+#: assets/build/admin.js:398
 msgid "Hersynchronisatie starten"
 msgstr ""
 
 
-#: assets/build/admin.js:950
+#: assets/build/admin.js:963
 msgid "Het aantal dagen vooruit moet een heel getal tussen 7 en 92 zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:1167
+#: assets/build/admin.js:1185
 msgid "Het aantal te bewaren logregels moet een heel getal tussen 20 en 500 zijn."
 msgstr ""
 
@@ -1366,7 +1371,7 @@ msgid "Het checkout-bezorgschema moet minimaal één ingeschakelde bezorgdag met
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:208
+#: src/Rest/SettingsValidator.php:213
 msgid "Het nieuwe bezorgschema en de meegestuurde legacy bezorgregels of dagdelen spreken elkaar tegen. Stuur één representatie of gelijkwaardige waarden."
 msgstr ""
 
@@ -1401,32 +1406,32 @@ msgid "Het tijdelijke SooCool-label kon niet worden geopend."
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:70
+#: src/Rest/SettingsValidator.php:75
 msgid "Het verpakkingstype mag alleen kleine letters, cijfers, streepjes en underscores bevatten en maximaal 32 tekens lang zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:359
+#: assets/build/admin.js:371
 msgid "HMAC-SHA256 gebruikt: timestamp + \".\" + raw body met de webhook-token als sleutel."
 msgstr ""
 
 
-#: assets/build/admin.js:747
+#: assets/build/admin.js:759
 msgid "Hoogte (cm)"
 msgstr ""
 
 
-#: assets/build/admin.js:1273
+#: assets/build/admin.js:1291
 msgid "HTTP-methode"
 msgstr ""
 
 
-#: assets/build/admin.js:1275
+#: assets/build/admin.js:1293
 msgid "HTTP-status"
 msgstr ""
 
 
-#: assets/build/admin.js:709
+#: assets/build/admin.js:721
 msgid "Huisnummer"
 msgstr ""
 
@@ -1436,12 +1441,12 @@ msgid "huisnummer"
 msgstr ""
 
 
-#: assets/build/admin.js:981
+#: assets/build/admin.js:995
 msgid "ieder dagdeel moet een unieke start- en eindtijd hebben."
 msgstr ""
 
 
-#: assets/build/admin.js:692
+#: assets/build/admin.js:704
 msgid "Iedere geschikte bezorgorder bevat een ophaaltaak volgens de afgesproken SooCool-planning."
 msgstr ""
 
@@ -1461,7 +1466,7 @@ msgid "In wachtrij"
 msgstr ""
 
 
-#: assets/build/admin.js:1351
+#: assets/build/admin.js:1369
 msgid "Info"
 msgstr ""
 
@@ -1481,22 +1486,27 @@ msgid "Instellingen konden niet worden opgeslagen."
 msgstr ""
 
 
-#: assets/build/admin.js:252 assets/build/admin.js:318
+#: assets/build/admin.js:264 assets/build/admin.js:330
 msgid "Instellingen laden..."
 msgstr ""
 
 
-#: assets/build/admin.js:496
+#: assets/build/admin.js:508
 msgid "Instellingen opgeslagen."
 msgstr ""
 
 
-#: assets/build/admin.js:311
+#: assets/build/admin.js:323
 msgid "Instellingen opslaan"
 msgstr ""
 
 
-#: assets/build/admin.js:1651
+#: assets/build/admin.js:1142 assets/build/admin.js:1143
+msgid "Jaarlijks terugkerende geblokkeerde datums"
+msgstr ""
+
+
+#: assets/build/admin.js:1669
 msgid "Je hebt wijzigingen die nog niet zijn opgeslagen."
 msgstr ""
 
@@ -1551,17 +1561,17 @@ msgid "Kies een geldig beschikbaar SooCool bezorgmoment."
 msgstr ""
 
 
-#: assets/build/admin.js:963
+#: assets/build/admin.js:977
 msgid "kies een geldige bezorgdag."
 msgstr ""
 
 
-#: assets/build/admin.js:964
+#: assets/build/admin.js:978
 msgid "kies een geldige cut-offdag."
 msgstr ""
 
 
-#: assets/build/admin.js:1205 assets/build/admin.js:1207
+#: assets/build/admin.js:1223 assets/build/admin.js:1225
 msgid "Kies het standaardformaat voor individuele en gebundelde labeldownloads."
 msgstr ""
 
@@ -1576,82 +1586,82 @@ msgid "Kies je bezorgmoment"
 msgstr ""
 
 
-#: assets/build/admin.js:1105
+#: assets/build/admin.js:1119
 msgid "Klanten kiezen een bezorgdag en daarna een dagdeel. De keuze wordt bij de order opgeslagen en in WooCommerce-e-mails getoond."
 msgstr ""
 
 
-#: assets/build/admin.js:1124
+#: assets/build/admin.js:1138
 msgid "Komma-gescheiden datums in JJJJ-MM-DD, bijvoorbeeld 2026-12-25, 2026-12-26."
 msgstr ""
 
 
-#: assets/build/admin.js:1160
+#: assets/build/admin.js:1178
 msgid "Kon de automatiseringsinstellingen niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:1194
+#: assets/build/admin.js:1212
 msgid "Kon de automatiseringsinstellingen niet opslaan."
 msgstr ""
 
 
-#: assets/build/admin.js:764
+#: assets/build/admin.js:776
 msgid "Kon de bezorgdagen-instellingen niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:1486
+#: assets/build/admin.js:1504
 msgid "Kon de gefilterde logs niet exporteren."
 msgstr ""
 
 
-#: assets/build/admin.js:383
+#: assets/build/admin.js:395
 msgid "Kon de hersynchronisatie niet starten."
 msgstr ""
 
 
-#: assets/build/admin.js:608
+#: assets/build/admin.js:620
 msgid "Kon de instellingen niet opslaan. Controleer de ingevulde waarden."
 msgstr ""
 
 
-#: assets/build/admin.js:633
+#: assets/build/admin.js:645
 msgid "Kon de koppeling-instellingen niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:757
+#: assets/build/admin.js:769
 msgid "Kon de koppeling-instellingen niet opslaan. Controleer de ingevulde waarden."
 msgstr ""
 
 
-#: assets/build/admin.js:1199
+#: assets/build/admin.js:1217
 msgid "Kon de labelinstellingen niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:1226
+#: assets/build/admin.js:1244
 msgid "Kon de labelinstellingen niet opslaan."
 msgstr ""
 
 
-#: assets/build/admin.js:1445
+#: assets/build/admin.js:1463
 msgid "Kon de logs niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:1488
+#: assets/build/admin.js:1506
 msgid "Kon de logs niet wissen."
 msgstr ""
 
 
-#: assets/build/admin.js:552
+#: assets/build/admin.js:564
 msgid "Kon de opgeslagen API-key niet verwijderen."
 msgstr ""
 
 
-#: assets/build/admin.js:1328
+#: assets/build/admin.js:1346
 msgid "Kon de order niet opnieuw synchroniseren."
 msgstr ""
 
@@ -1661,17 +1671,17 @@ msgid "Kon de SooCool payload niet coderen."
 msgstr ""
 
 
-#: assets/build/admin.js:502
+#: assets/build/admin.js:514
 msgid "Kon de SooCool-instellingen niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:348
+#: assets/build/admin.js:360
 msgid "Kon de webhook-token niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:349
+#: assets/build/admin.js:361
 msgid "Kon de webhook-token niet opnieuw genereren."
 msgstr ""
 
@@ -1691,42 +1701,42 @@ msgid "Kon geen verbinding maken met de SooCool API. Probeer opnieuw of controle
 msgstr ""
 
 
-#: assets/build/admin.js:1153
+#: assets/build/admin.js:1171
 msgid "Kon het bezorgschema niet opslaan. Controleer de ingevulde dagen en tijden."
 msgstr ""
 
 
-#: assets/build/admin.js:1462
+#: assets/build/admin.js:1480
 msgid "Kon meer logs niet laden."
 msgstr ""
 
 
-#: assets/build/admin.js:1373
+#: assets/build/admin.js:1391
 msgid "Kopiëren is niet gelukt. Open de technische details en kopieer ze handmatig."
 msgstr ""
 
 
-#: assets/build/admin.js:347
+#: assets/build/admin.js:359
 msgid "Kopiëren mislukt; selecteer en kopieer handmatig."
 msgstr ""
 
 
-#: assets/build/admin.js:526 assets/build/admin.js:579
+#: assets/build/admin.js:538 assets/build/admin.js:591
 msgid "Koppel WooCommerce aan de juiste SooCool API-omgeving voordat orders worden verstuurd."
 msgstr ""
 
 
-#: assets/build/admin.js:1179
+#: assets/build/admin.js:1197
 msgid "Laat dit uitgeschakeld tenzij een gekoppelde order bewust opnieuw moet worden gecontroleerd. De duplicate-check op orderreferentie blijft actief."
 msgstr ""
 
 
-#: assets/build/admin.js:352
+#: assets/build/admin.js:364
 msgid "Laat leeg om de veilige plugin-webhook hieronder te gebruiken."
 msgstr ""
 
 
-#: assets/build/admin.js:1146
+#: assets/build/admin.js:1164
 msgid "Laat leeg voor de standaardklasse; gebruik anders de WooCommerce-slug van de belastingklasse."
 msgstr ""
 
@@ -1736,77 +1746,77 @@ msgid "Laatste fout"
 msgstr ""
 
 
-#: assets/build/admin.js:1085
+#: assets/build/admin.js:1099
 msgid "Label"
 msgstr ""
 
 
-#: assets/build/admin.js:1220
+#: assets/build/admin.js:1238
 msgid "Labels zijn beschikbaar vanuit de orderacties en via bulkacties in het WooCommerce-orderscherm."
 msgstr ""
 
 
-#: assets/build/admin.js:712
+#: assets/build/admin.js:724
 msgid "Landcode"
 msgstr ""
 
 
-#: assets/build/admin.js:1373
+#: assets/build/admin.js:1391
 msgid "Logdetails gekopieerd."
 msgstr ""
 
 
-#: assets/build/admin.js:1539
+#: assets/build/admin.js:1557
 msgid "Logs definitief wissen"
 msgstr ""
 
 
-#: assets/build/admin.js:1488
+#: assets/build/admin.js:1506
 msgid "Logs gewist."
 msgstr ""
 
 
-#: assets/build/admin.js:1442
+#: assets/build/admin.js:1460
 msgid "Logs vernieuwd."
 msgstr ""
 
 
-#: assets/build/admin.js:1194
+#: assets/build/admin.js:1212
 msgid "Los eerst de fout op"
 msgstr ""
 
 
-#: assets/build/admin.js:1153
+#: assets/build/admin.js:1171
 msgid "Los eerst de fouten in het schema op"
 msgstr ""
 
 
-#: assets/build/admin.js:757
+#: assets/build/admin.js:769
 msgid "Los eerst de fouten op"
 msgstr ""
 
 
-#: assets/build/admin.js:239
+#: assets/build/admin.js:251
 msgid "Maandag"
 msgstr ""
 
 
-#: assets/build/admin.js:971
+#: assets/build/admin.js:985
 msgid "maximaal 12 dagdelen zijn toegestaan."
 msgstr ""
 
 
-#: assets/build/admin.js:748
+#: assets/build/admin.js:760
 msgid "Maximaal gewicht per doos (gram)"
 msgstr ""
 
 
-#: assets/build/admin.js:954
+#: assets/build/admin.js:968
 msgid "Maximaal zeven bezorgdagen zijn toegestaan."
 msgstr ""
 
 
-#: assets/build/admin.js:1059
+#: assets/build/admin.js:1073
 msgid "Maximum bereikt"
 msgstr ""
 
@@ -1816,7 +1826,7 @@ msgid "Meer dagdelen tonen"
 msgstr ""
 
 
-#: assets/build/admin.js:1537
+#: assets/build/admin.js:1555
 msgid "Meer laden"
 msgstr ""
 
@@ -1841,12 +1851,12 @@ msgid "Meerdere WooCommerce-orders passen bij dezelfde SooCool-orderreferentie."
 msgstr ""
 
 
-#: assets/build/admin.js:1502
+#: assets/build/admin.js:1520
 msgid "Melding, route of referentie"
 msgstr ""
 
 
-#: assets/build/admin.js:1096
+#: assets/build/admin.js:1110
 msgid "Minder dagdelen tonen"
 msgstr ""
 
@@ -1866,7 +1876,7 @@ msgid "Mislukt"
 msgstr ""
 
 
-#: assets/build/admin.js:385 assets/build/admin.js:386
+#: assets/build/admin.js:397 assets/build/admin.js:398
 msgid "Mislukte orders opnieuw synchroniseren"
 msgstr ""
 
@@ -1881,7 +1891,7 @@ msgid "Naar SooCool versturen"
 msgstr ""
 
 
-#: assets/build/admin.js:1132 src/Checkout/DeliveryOptionsRenderer.php:74
+#: assets/build/admin.js:1150 src/Checkout/DeliveryOptionsRenderer.php:74
 msgid "Nederland"
 msgstr ""
 
@@ -1901,7 +1911,7 @@ msgid "Niet gesynchroniseerd"
 msgstr ""
 
 
-#: src/Checkout/DeliverySchedule.php:178
+#: src/Checkout/DeliverySchedule.php:180
 msgid "Niet meer beschikbaar"
 msgstr ""
 
@@ -1911,27 +1921,27 @@ msgid "niet meer beschikbaar"
 msgstr ""
 
 
-#: assets/build/admin.js:1112 assets/build/admin.js:1113
+#: assets/build/admin.js:1126 assets/build/admin.js:1127
 msgid "Niet-beschikbare bezorgdatums verbergen"
 msgstr ""
 
 
-#: assets/build/admin.js:606 assets/build/admin.js:756 assets/build/admin.js:1152 assets/build/admin.js:1194 assets/build/admin.js:1225 assets/build/admin.js:1651
+#: assets/build/admin.js:618 assets/build/admin.js:768 assets/build/admin.js:1170 assets/build/admin.js:1212 assets/build/admin.js:1243 assets/build/admin.js:1669
 msgid "Niet-opgeslagen wijzigingen"
 msgstr ""
 
 
-#: assets/build/admin.js:806
+#: assets/build/admin.js:818
 msgid "Nieuw dagdeel"
 msgstr ""
 
 
-#: assets/build/admin.js:349
+#: assets/build/admin.js:361
 msgid "Nieuwe webhook-token gegenereerd. Werk deze nu bij in SooCool."
 msgstr ""
 
 
-#: assets/build/admin.js:1508
+#: assets/build/admin.js:1526
 msgid "Niveau"
 msgstr ""
 
@@ -1946,17 +1956,17 @@ msgid "Nu synchroniseren"
 msgstr ""
 
 
-#: assets/build/admin.js:248 src/Checkout/DeliverySchedule.php:300
+#: assets/build/admin.js:260 src/Checkout/DeliverySchedule.php:302
 msgid "Ochtend - Middag"
 msgstr ""
 
 
-#: assets/build/admin.js:740
+#: assets/build/admin.js:752
 msgid "Omgevingstemperatuur"
 msgstr ""
 
 
-#: assets/build/admin.js:962
+#: assets/build/admin.js:976
 msgid "Onbekende bezorgdag"
 msgstr ""
 
@@ -1966,7 +1976,7 @@ msgid "Onbekende SooCool-status"
 msgstr ""
 
 
-#: assets/build/admin.js:1186
+#: assets/build/admin.js:1204
 msgid "Onderhoud"
 msgstr ""
 
@@ -2001,22 +2011,22 @@ msgid "Ongeldige SooCool webhook-token."
 msgstr ""
 
 
-#: assets/build/admin.js:1255
+#: assets/build/admin.js:1273
 msgid "Onverwachte fout bij een SooCool-orderactie."
 msgstr ""
 
 
-#: assets/build/admin.js:1245
+#: assets/build/admin.js:1263
 msgid "Onverwachte fout tijdens de SooCool-verbindingstest."
 msgstr ""
 
 
-#: assets/build/admin.js:612 assets/build/admin.js:622 assets/build/admin.js:625
+#: assets/build/admin.js:624 assets/build/admin.js:634 assets/build/admin.js:637
 msgid "Opgeslagen API-key verwijderen"
 msgstr ""
 
 
-#: assets/build/admin.js:757
+#: assets/build/admin.js:769
 msgid "Ophaal- en bezorginstellingen opgeslagen."
 msgstr ""
 
@@ -2036,27 +2046,27 @@ msgid "Ophaalland moet een geldige ISO-landcode van twee letters zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:638 assets/build/admin.js:681 assets/build/admin.js:1545
+#: assets/build/admin.js:650 assets/build/admin.js:693 assets/build/admin.js:1563
 msgid "Ophalen & bezorgen"
 msgstr ""
 
 
-#: assets/build/admin.js:757
+#: assets/build/admin.js:769
 msgid "Ophalen & bezorgen opslaan"
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:126
+#: src/Rest/SettingsValidator.php:131
 msgid "Ophalen, de vaste tijdvensters en automatische inzending zijn vaste SooCool-integratieregels en kunnen niet via de instellingen-API worden gewijzigd."
 msgstr ""
 
 
-#: assets/build/admin.js:317
+#: assets/build/admin.js:329
 msgid "Opnieuw laden"
 msgstr ""
 
 
-#: assets/build/admin.js:1331 assets/build/admin.js:1332
+#: assets/build/admin.js:1349 assets/build/admin.js:1350
 msgid "Opnieuw proberen"
 msgstr ""
 
@@ -2071,27 +2081,27 @@ msgid "Opnieuw synchroniseren met SooCool"
 msgstr ""
 
 
-#: assets/build/admin.js:609
+#: assets/build/admin.js:621
 msgid "Opslaan en verbinding testen"
 msgstr ""
 
 
-#: assets/build/admin.js:311
+#: assets/build/admin.js:323
 msgid "Opslaan..."
 msgstr ""
 
 
-#: assets/build/admin.js:1085
+#: assets/build/admin.js:1099
 msgid "Optioneel"
 msgstr ""
 
 
-#: assets/build/admin.js:357
+#: assets/build/admin.js:369
 msgid "Optionele event-ID-header"
 msgstr ""
 
 
-#: assets/build/admin.js:1129
+#: assets/build/admin.js:1147
 msgid "Optionele toeslagen per afleverland en voor avondbezorging."
 msgstr ""
 
@@ -2111,17 +2121,17 @@ msgid "Order niet gevonden."
 msgstr ""
 
 
-#: assets/build/admin.js:1365
+#: assets/build/admin.js:1383
 msgid "Order openen"
 msgstr ""
 
 
-#: assets/build/admin.js:1328
+#: assets/build/admin.js:1346
 msgid "Order opnieuw gesynchroniseerd."
 msgstr ""
 
 
-#: assets/build/admin.js:1332
+#: assets/build/admin.js:1350
 msgid "Order opnieuw synchroniseren"
 msgstr ""
 
@@ -2136,72 +2146,72 @@ msgid "Order wordt met SooCool gesynchroniseerd…"
 msgstr ""
 
 
-#: assets/build/admin.js:1277 assets/build/admin.js:1505
+#: assets/build/admin.js:1295 assets/build/admin.js:1523
 msgid "Order-ID"
 msgstr ""
 
 
-#: assets/build/admin.js:1253
+#: assets/build/admin.js:1271
 msgid "Orderlabel kon niet aan de beheerderse-mail worden toegevoegd."
 msgstr ""
 
 
-#: assets/build/admin.js:1278 src/Admin/PrivacyPolicy.php:18
+#: assets/build/admin.js:1296 src/Admin/PrivacyPolicy.php:18
 msgid "Orderreferentie"
 msgstr ""
 
 
-#: assets/build/admin.js:638 assets/build/admin.js:681
+#: assets/build/admin.js:650 assets/build/admin.js:693
 msgid "Orders"
 msgstr ""
 
 
-#: assets/build/admin.js:1182
+#: assets/build/admin.js:1200
 msgid "Oudere regels worden automatisch verwijderd. Kies een waarde tussen 20 en 500."
 msgstr ""
 
 
-#: assets/build/admin.js:1088
+#: assets/build/admin.js:1102
 msgid "Overdag"
 msgstr ""
 
 
-#: assets/build/admin.js:1544
+#: assets/build/admin.js:1562
 msgid "Overzicht"
 msgstr ""
 
 
-#: assets/build/admin.js:671
+#: assets/build/admin.js:683
 msgid "Pakketbreedte, -diepte en -hoogte moeten hele getallen tussen 1 en 9999 cm zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:675
+#: assets/build/admin.js:687
 msgid "Pakketgewichten moeten hele getallen tussen 1 en 999999 gram zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:742
+#: assets/build/admin.js:754
 msgid "Pakketstandaarden"
 msgstr ""
 
 
-#: assets/build/admin.js:1205 assets/build/admin.js:1207
+#: assets/build/admin.js:1223 assets/build/admin.js:1225
 msgid "PDF"
 msgstr ""
 
 
-#: assets/build/admin.js:885
+#: assets/build/admin.js:897
 msgid "Per bezorgdag zijn maximaal 12 dagdelen toegestaan."
 msgstr ""
 
 
-#: assets/build/admin.js:1512
+#: assets/build/admin.js:1530
 msgid "Periode"
 msgstr ""
 
 
-#: assets/build/admin.js:711
+#: assets/build/admin.js:723
 msgid "Plaats"
 msgstr ""
 
@@ -2211,22 +2221,22 @@ msgid "plaats"
 msgstr ""
 
 
-#: assets/build/admin.js:1187
+#: assets/build/admin.js:1205
 msgid "Plan alleen lokaal mislukte synchronisaties opnieuw in. Definitieve SooCool-fouten en afwijzingen blijven gekoppeld en vragen handmatige beoordeling."
 msgstr ""
 
 
-#: assets/build/admin.js:718
+#: assets/build/admin.js:730
 msgid "Planning"
 msgstr ""
 
 
-#: assets/build/admin.js:1281
+#: assets/build/admin.js:1299
 msgid "Poging"
 msgstr ""
 
 
-#: assets/build/admin.js:710
+#: assets/build/admin.js:722
 msgid "Postcode"
 msgstr ""
 
@@ -2236,22 +2246,22 @@ msgid "postcode"
 msgstr ""
 
 
-#: assets/build/admin.js:695
+#: assets/build/admin.js:707
 msgid "Prefix voor WooCommerce-orderreferentie"
 msgstr ""
 
 
-#: assets/build/admin.js:592
+#: assets/build/admin.js:604
 msgid "Productie"
 msgstr ""
 
 
-#: assets/build/admin.js:539
+#: assets/build/admin.js:551
 msgid "productie"
 msgstr ""
 
 
-#: assets/build/admin.js:598
+#: assets/build/admin.js:610
 msgid "Productie API-key"
 msgstr ""
 
@@ -2261,12 +2271,12 @@ msgid "Recente geslaagde verbindingstest voor de actieve omgeving"
 msgstr ""
 
 
-#: assets/build/admin.js:1357
+#: assets/build/admin.js:1375
 msgid "Referentie"
 msgstr ""
 
 
-#: assets/build/admin.js:1284
+#: assets/build/admin.js:1302
 msgid "Responslimiet"
 msgstr ""
 
@@ -2286,12 +2296,12 @@ msgid "Resultaat: SooCool-order geannuleerd. Volgende stap: controleer de fulfil
 msgstr ""
 
 
-#: assets/build/admin.js:1536
+#: assets/build/admin.js:1554
 msgid "resultaten getoond."
 msgstr ""
 
 
-#: assets/build/admin.js:1108
+#: assets/build/admin.js:1122
 msgid "Schakel dit uit om terug te vallen op de bestaande delivery offset."
 msgstr ""
 
@@ -2323,22 +2333,22 @@ msgid "Selecteer tussen één en 50 geldige SooCool-goederen-ID’s voor één l
 msgstr ""
 
 
-#: assets/build/admin.js:356
+#: assets/build/admin.js:368
 msgid "Signature-header"
 msgstr ""
 
 
-#: assets/build/admin.js:1651
+#: assets/build/admin.js:1669
 msgid "Sla eerst op of kies hieronder om de wijzigingen te verwerpen en door te gaan."
 msgstr ""
 
 
-#: assets/build/admin.js:1079
+#: assets/build/admin.js:1093
 msgid "Sluit dagdeeldetails"
 msgstr ""
 
 
-#: assets/build/admin.js:1029 assets/build/admin.js:1079 src/Admin/OrderActionConfirmScript.php:41
+#: assets/build/admin.js:1043 assets/build/admin.js:1093 src/Admin/OrderActionConfirmScript.php:41
 msgid "Sluiten"
 msgstr ""
 
@@ -2358,7 +2368,7 @@ msgid "SooCool API gaf HTTP %d terug. Controleer de SooCool-logs voor details."
 msgstr ""
 
 
-#: assets/build/admin.js:1251
+#: assets/build/admin.js:1269
 msgid "SooCool API-aanvraag voltooid."
 msgstr ""
 
@@ -2398,7 +2408,7 @@ msgid "SooCool for WooCommerce"
 msgstr ""
 
 
-#: assets/build/admin.js:1630
+#: assets/build/admin.js:1648
 msgid "SooCool for WooCommerce instellingen"
 msgstr ""
 
@@ -2483,7 +2493,7 @@ msgid "SooCool gaf een zoekresultaat zonder geldige order-ID terug."
 msgstr ""
 
 
-#: assets/build/admin.js:1250 src/Api/ApiPdfDownloader.php:110 src/Api/ApiTransport.php:176 src/WooCommerce/ShippingLabelPdfResponse.php:28
+#: assets/build/admin.js:1268 src/Api/ApiPdfDownloader.php:110 src/Api/ApiTransport.php:176 src/WooCommerce/ShippingLabelPdfResponse.php:28
 msgid "SooCool gaf geen geldig PDF-label terug."
 msgstr ""
 
@@ -2623,7 +2633,7 @@ msgid "SooCool payload moet minimaal één taak bevatten."
 msgstr ""
 
 
-#: assets/build/admin.js:600
+#: assets/build/admin.js:612
 msgid "SooCool productie-API-URL"
 msgstr ""
 
@@ -2673,17 +2683,17 @@ msgid "SooCool taskType moet delivery of pickup zijn."
 msgstr ""
 
 
-#: assets/build/admin.js:599
+#: assets/build/admin.js:611
 msgid "SooCool test-API-URL"
 msgstr ""
 
 
-#: assets/build/admin.js:613
+#: assets/build/admin.js:625
 msgid "SooCool testportaal openen"
 msgstr ""
 
 
-#: assets/build/admin.js:613
+#: assets/build/admin.js:625
 msgid "SooCool testportaal openen in een nieuw tabblad"
 msgstr ""
 
@@ -2753,7 +2763,7 @@ msgid "SooCool webhookblok is aanwezig maar ongeldig. Vul een geldige HTTPS webh
 msgstr ""
 
 
-#: assets/build/admin.js:1267
+#: assets/build/admin.js:1285
 msgid "SooCool-actie mislukt."
 msgstr ""
 
@@ -2763,12 +2773,12 @@ msgid "SooCool-actie overgeslagen omdat de huidige gebruiker WooCommerce niet ma
 msgstr ""
 
 
-#: assets/build/admin.js:1268
+#: assets/build/admin.js:1286
 msgid "SooCool-activiteit voltooid."
 msgstr ""
 
 
-#: assets/build/admin.js:1337
+#: assets/build/admin.js:1355
 msgid "SooCool-activiteitenlogs"
 msgstr ""
 
@@ -2838,12 +2848,12 @@ msgid "SooCool-good-veld %s ontbreekt."
 msgstr ""
 
 
-#: assets/build/admin.js:1632
+#: assets/build/admin.js:1650
 msgid "SooCool-instellingen"
 msgstr ""
 
 
-#: assets/build/admin.js:1634
+#: assets/build/admin.js:1652
 msgid "SooCool-instellingensecties"
 msgstr ""
 
@@ -2853,22 +2863,22 @@ msgid "SooCool-labeldownload is mislukt."
 msgstr ""
 
 
-#: assets/build/admin.js:589
+#: assets/build/admin.js:601
 msgid "SooCool-omgeving"
 msgstr ""
 
 
-#: assets/build/admin.js:722
+#: assets/build/admin.js:734
 msgid "SooCool-ophaalvenster"
 msgstr ""
 
 
-#: assets/build/admin.js:690
+#: assets/build/admin.js:702
 msgid "SooCool-ophalen"
 msgstr ""
 
 
-#: assets/build/admin.js:1264
+#: assets/build/admin.js:1282
 msgid "SooCool-order"
 msgstr ""
 
@@ -3073,32 +3083,32 @@ msgid "SooCool: status vernieuwen"
 msgstr ""
 
 
-#: assets/build/admin.js:1140
+#: assets/build/admin.js:1158
 msgid "Standaard bezorgtoeslag België"
 msgstr ""
 
 
-#: assets/build/admin.js:1134
+#: assets/build/admin.js:1152
 msgid "Standaard bezorgtoeslag Nederland"
 msgstr ""
 
 
-#: assets/build/admin.js:743
+#: assets/build/admin.js:755
 msgid "Standaard buitenmaten en het maximale doosgewicht voor orders zonder productspecifieke pakketgegevens."
 msgstr ""
 
 
-#: assets/build/admin.js:1057
+#: assets/build/admin.js:1071
 msgid "Standaard dagdelen: Ochtend - Middag en Avond. Je kunt labels, tijden en cut-offs zelf aanpassen."
 msgstr ""
 
 
-#: assets/build/admin.js:1145
+#: assets/build/admin.js:1163
 msgid "Standaard uitgeschakeld om bestaande winkelbedragen niet stil te wijzigen."
 msgstr ""
 
 
-#: assets/build/admin.js:1211
+#: assets/build/admin.js:1229
 msgid "Standaardformaat"
 msgstr ""
 
@@ -3113,12 +3123,12 @@ msgid "Status & koppeling"
 msgstr ""
 
 
-#: assets/build/admin.js:999
+#: assets/build/admin.js:1013
 msgid "Stel per bezorgdag de uiterste besteltijd en dagdelen in. Checkout Blocks blijft staging-first totdat pariteit is gevalideerd."
 msgstr ""
 
 
-#: assets/build/admin.js:708
+#: assets/build/admin.js:720
 msgid "Straat"
 msgstr ""
 
@@ -3148,32 +3158,32 @@ msgid "Synchroniseren..."
 msgstr ""
 
 
-#: assets/build/admin.js:1369
+#: assets/build/admin.js:1387
 msgid "Technische details"
 msgstr ""
 
 
-#: assets/build/admin.js:350
+#: assets/build/admin.js:362
 msgid "Technische instellingen voor track & trace-terugkoppelingen."
 msgstr ""
 
 
-#: assets/build/admin.js:707
+#: assets/build/admin.js:719
 msgid "Telefoonnummer"
 msgstr ""
 
 
-#: assets/build/admin.js:539
+#: assets/build/admin.js:551
 msgid "test"
 msgstr ""
 
 
-#: assets/build/admin.js:597
+#: assets/build/admin.js:609
 msgid "Test API-key"
 msgstr ""
 
 
-#: assets/build/admin.js:1252
+#: assets/build/admin.js:1270
 msgid "Tijdelijke SooCool API-fout; nieuwe poging gestart."
 msgstr ""
 
@@ -3188,57 +3198,57 @@ msgid "Tijdvenster:"
 msgstr ""
 
 
-#: assets/build/admin.js:355
+#: assets/build/admin.js:367
 msgid "Timestamp-header"
 msgstr ""
 
 
-#: assets/build/admin.js:368
+#: assets/build/admin.js:380
 msgid "Token kopiëren"
 msgstr ""
 
 
-#: assets/build/admin.js:363 assets/build/admin.js:373
+#: assets/build/admin.js:375 assets/build/admin.js:385
 msgid "Token roteren"
 msgstr ""
 
 
-#: assets/build/admin.js:362
+#: assets/build/admin.js:374
 msgid "Token tonen"
 msgstr ""
 
 
-#: assets/build/admin.js:369
+#: assets/build/admin.js:381
 msgid "Token verbergen"
 msgstr ""
 
 
-#: assets/build/admin.js:362
+#: assets/build/admin.js:374
 msgid "Token vernieuwen"
 msgstr ""
 
 
-#: assets/build/admin.js:354
+#: assets/build/admin.js:366
 msgid "Token-header"
 msgstr ""
 
 
-#: assets/build/admin.js:1112
+#: assets/build/admin.js:1126
 msgid "Toon alleen beschikbare bezorgdatums. Uitgeschakeld blijven niet-beschikbare datums grijs en onselecteerbaar."
 msgstr ""
 
 
-#: assets/build/admin.js:1091
+#: assets/build/admin.js:1105
 msgid "Tot"
 msgstr ""
 
 
-#: assets/build/admin.js:1518
+#: assets/build/admin.js:1536
 msgid "Tot en met"
 msgstr ""
 
 
-#: assets/build/admin.js:1282
+#: assets/build/admin.js:1300
 msgid "Trace-ID"
 msgstr ""
 
@@ -3263,42 +3273,47 @@ msgid "Trackingcode"
 msgstr ""
 
 
-#: assets/build/admin.js:740
+#: assets/build/admin.js:752
 msgid "Transportvereiste"
 msgstr ""
 
 
-#: assets/build/admin.js:1087 assets/build/admin.js:1088
+#: assets/build/admin.js:1101 assets/build/admin.js:1102
 msgid "Type dagdeel"
 msgstr ""
 
 
-#: assets/build/admin.js:1076
+#: assets/build/admin.js:1090
 msgid "Uitgeschakeld"
 msgstr ""
 
 
-#: assets/build/admin.js:361
+#: assets/build/admin.js:373
 msgid "URL kopiëren"
 msgstr ""
 
 
-#: assets/build/admin.js:1090
+#: assets/build/admin.js:1104
 msgid "Van"
 msgstr ""
 
 
-#: assets/build/admin.js:1515
+#: assets/build/admin.js:1533
 msgid "Vanaf"
 msgstr ""
 
 
-#: assets/build/admin.js:724
+#: assets/build/admin.js:736
 msgid "Vast afgesproken ophaalvenster voor SooCool."
 msgstr ""
 
 
-#: assets/build/admin.js:1116
+#: assets/build/admin.js:1142
+msgid "Vaste datums in MM-DD (maand-dag), bijvoorbeeld 01-01, 12-25, 12-26. Geldt elk jaar. Laat leeg om uit te schakelen."
+msgstr ""
+
+
+#: assets/build/admin.js:1130
 msgid "Verbergt verlopen dagdelen voor een rustigere checkout."
 msgstr ""
 
@@ -3308,7 +3323,7 @@ msgid "Verbinding gelukt."
 msgstr ""
 
 
-#: assets/build/admin.js:573
+#: assets/build/admin.js:585
 msgid "Verbinding mislukt. Controleer de API-key en basis-URL."
 msgstr ""
 
@@ -3318,12 +3333,12 @@ msgid "Verbinding mislukt. Controleer de SooCool API-key en basis-URL."
 msgstr ""
 
 
-#: assets/build/admin.js:568
+#: assets/build/admin.js:580
 msgid "Verbinding succesvol."
 msgstr ""
 
 
-#: assets/build/admin.js:609
+#: assets/build/admin.js:621
 msgid "Verbinding testen"
 msgstr ""
 
@@ -3333,27 +3348,27 @@ msgid "Verbindingstest onverwacht mislukt. Controleer de SooCool-logs en PHP-fou
 msgstr ""
 
 
-#: assets/build/admin.js:1116 assets/build/admin.js:1117
+#: assets/build/admin.js:1130 assets/build/admin.js:1131
 msgid "Verlopen dagdelen verbergen"
 msgstr ""
 
 
-#: assets/build/admin.js:1524
+#: assets/build/admin.js:1542
 msgid "Vernieuwen"
 msgstr ""
 
 
-#: assets/build/admin.js:739
+#: assets/build/admin.js:751
 msgid "Verpakkingstype"
 msgstr ""
 
 
-#: assets/build/admin.js:526 assets/build/admin.js:579
+#: assets/build/admin.js:538 assets/build/admin.js:591
 msgid "Verplicht"
 msgstr ""
 
 
-#: assets/build/admin.js:1289
+#: assets/build/admin.js:1307
 msgid "Verstuurde header"
 msgstr ""
 
@@ -3363,27 +3378,27 @@ msgid "Verstuurt deze order direct en veilig naar SooCool. Een bestaande SooCool
 msgstr ""
 
 
-#: assets/build/admin.js:1028
+#: assets/build/admin.js:1042
 msgid "Verwijder bezorgdag"
 msgstr ""
 
 
-#: assets/build/admin.js:1080
+#: assets/build/admin.js:1094
 msgid "Verwijder dagdeel"
 msgstr ""
 
 
-#: assets/build/admin.js:1226
+#: assets/build/admin.js:1244
 msgid "Verzendlabelinstellingen opgeslagen."
 msgstr ""
 
 
-#: assets/build/admin.js:1226
+#: assets/build/admin.js:1244
 msgid "Verzendlabelinstellingen opslaan"
 msgstr ""
 
 
-#: assets/build/admin.js:1205 assets/build/admin.js:1207 assets/build/admin.js:1548
+#: assets/build/admin.js:1223 assets/build/admin.js:1225 assets/build/admin.js:1566
 msgid "Verzendlabels"
 msgstr ""
 
@@ -3393,12 +3408,12 @@ msgid "Verzonden"
 msgstr ""
 
 
-#: assets/build/admin.js:953
+#: assets/build/admin.js:967
 msgid "Voeg minimaal één bezorgdag toe."
 msgstr ""
 
 
-#: assets/build/admin.js:585
+#: assets/build/admin.js:597
 msgid "Voeg voor de actieve omgeving een API-key toe voordat je de verbinding test."
 msgstr ""
 
@@ -3418,7 +3433,7 @@ msgid "Volgende maand"
 msgstr ""
 
 
-#: assets/build/admin.js:1049 assets/build/admin.js:1050
+#: assets/build/admin.js:1063 assets/build/admin.js:1064
 msgid "Volgorde"
 msgstr ""
 
@@ -3438,17 +3453,17 @@ msgid "Voor bezorging in %1$s geldt een bezorgtoeslag van %2$s. Kies je voor een
 msgstr ""
 
 
-#: assets/build/admin.js:1216
+#: assets/build/admin.js:1234
 msgid "Voorbeeld"
 msgstr ""
 
 
-#: assets/build/admin.js:1217
+#: assets/build/admin.js:1235
 msgid "Voorbeeld A4-labelvel"
 msgstr ""
 
 
-#: assets/build/admin.js:1217
+#: assets/build/admin.js:1235
 msgid "Voorbeeld A6-label"
 msgstr ""
 
@@ -3458,62 +3473,62 @@ msgid "Vorige maand"
 msgstr ""
 
 
-#: assets/build/admin.js:243
+#: assets/build/admin.js:255
 msgid "Vrijdag"
 msgstr ""
 
 
-#: assets/build/admin.js:323
+#: assets/build/admin.js:335
 msgid "Vul een bedrag tussen € 0 en € 999 in, met maximaal twee decimalen."
 msgstr ""
 
 
-#: assets/build/admin.js:655
+#: assets/build/admin.js:667
 msgid "Vul een geldig e-mailadres voor de ophaallocatie in."
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:53
+#: src/Rest/SettingsValidator.php:54
 msgid "Vul een geldig ophaal-e-mailadres in of laat het veld leeg."
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:57
+#: src/Rest/SettingsValidator.php:58
 msgid "Vul een geldig ophaaltelefoonnummer in of laat het veld leeg."
 msgstr ""
 
 
-#: assets/build/admin.js:659
+#: assets/build/admin.js:671
 msgid "Vul een geldig telefoonnummer voor de ophaallocatie in."
 msgstr ""
 
 
-#: assets/build/admin.js:967 assets/build/admin.js:986
+#: assets/build/admin.js:981 assets/build/admin.js:1000
 msgid "vul een geldige cut-offtijd in."
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:317
+#: src/Rest/SettingsValidator.php:323
 msgid "Vul het volledige ophaaladres in voordat je de ophaalinstellingen opslaat."
 msgstr ""
 
 
-#: assets/build/admin.js:647
+#: assets/build/admin.js:659
 msgid "Vul het volledige ophaaladres in."
 msgstr ""
 
 
-#: assets/build/admin.js:651
+#: assets/build/admin.js:663
 msgid "Vul voor de ophaallocatie een e-mailadres of telefoonnummer in."
 msgstr ""
 
 
-#: src/Rest/SettingsValidator.php:326
+#: src/Rest/SettingsValidator.php:332
 msgid "Vul voor de ophaallocatie een geldig e-mailadres of telefoonnummer in."
 msgstr ""
 
 
-#: assets/build/admin.js:350
+#: assets/build/admin.js:362
 msgid "Webhook en beveiliging"
 msgstr ""
 
@@ -3523,22 +3538,22 @@ msgid "Webhook voor automatische statusupdates (optioneel)"
 msgstr ""
 
 
-#: assets/build/admin.js:366
+#: assets/build/admin.js:378
 msgid "Webhook-token"
 msgstr ""
 
 
-#: assets/build/admin.js:368
+#: assets/build/admin.js:380
 msgid "Webhook-token gekopieerd."
 msgstr ""
 
 
-#: assets/build/admin.js:373
+#: assets/build/admin.js:385
 msgid "Webhook-token roteren"
 msgstr ""
 
 
-#: assets/build/admin.js:361
+#: assets/build/admin.js:373
 msgid "Webhook-URL gekopieerd."
 msgstr ""
 
@@ -3553,12 +3568,12 @@ msgid "Webhookgeheim ontbreekt. Genereer een nieuw geheim."
 msgstr ""
 
 
-#: assets/build/admin.js:623
+#: assets/build/admin.js:635
 msgid "Weet je zeker dat je de opgeslagen API-key voor de actieve omgeving wilt verwijderen?"
 msgstr ""
 
 
-#: assets/build/admin.js:373
+#: assets/build/admin.js:385
 msgid "Werk de nieuwe token meteen bij in SooCool om track & trace-webhooks niet te onderbreken."
 msgstr ""
 
@@ -3568,32 +3583,32 @@ msgid "Wijzigen"
 msgstr ""
 
 
-#: assets/build/admin.js:1651
+#: assets/build/admin.js:1669
 msgid "Wijzigingen verwerpen"
 msgstr ""
 
 
-#: assets/build/admin.js:241
+#: assets/build/admin.js:253
 msgid "Woensdag"
 msgstr ""
 
 
-#: assets/build/admin.js:1262 assets/build/admin.js:1276
+#: assets/build/admin.js:1280 assets/build/admin.js:1294
 msgid "WooCommerce-order"
 msgstr ""
 
 
-#: assets/build/admin.js:1332
+#: assets/build/admin.js:1350
 msgid "WooCommerce-order #%s wordt opnieuw naar SooCool gestuurd."
 msgstr ""
 
 
-#: assets/build/admin.js:1539
+#: assets/build/admin.js:1557
 msgid "WooCommerce-ordernotities en ordermetadata blijven behouden."
 msgstr ""
 
 
-#: assets/build/admin.js:1190 assets/build/admin.js:1221
+#: assets/build/admin.js:1208 assets/build/admin.js:1239
 msgid "WooCommerce-orders openen"
 msgstr ""
 
@@ -3603,41 +3618,41 @@ msgid "WooCommerce-privacyexports nemen de SooCool verzend- en bezorggegevens op
 msgstr ""
 
 
-#: assets/build/admin.js:600
+#: assets/build/admin.js:612
 msgid "Wordt gebruikt wanneer de productieomgeving actief is."
 msgstr ""
 
 
-#: assets/build/admin.js:599
+#: assets/build/admin.js:611
 msgid "Wordt gebruikt wanneer de testomgeving actief is."
 msgstr ""
 
 
-#: assets/build/admin.js:751
+#: assets/build/admin.js:763
 msgid "Wordt per producteenheid gebruikt wanneer geen eenduidig WooCommerce-gewicht beschikbaar is."
 msgstr ""
 
 
-#: assets/build/admin.js:244
+#: assets/build/admin.js:256
 msgid "Zaterdag"
 msgstr ""
 
 
-#: assets/build/admin.js:1133 assets/build/admin.js:1139
+#: assets/build/admin.js:1151 assets/build/admin.js:1157
 msgid "Zet een bedrag op 0 om de betreffende toeslag uit te schakelen."
 msgstr ""
 
 
-#: assets/build/admin.js:1496
+#: assets/build/admin.js:1514
 msgid "Zoek op order, melding of fout. Technische details blijven ingeklapt."
 msgstr ""
 
 
-#: assets/build/admin.js:1502
+#: assets/build/admin.js:1520
 msgid "Zoeken"
 msgstr ""
 
 
-#: assets/build/admin.js:245
+#: assets/build/admin.js:257
 msgid "Zondag"
 msgstr ""

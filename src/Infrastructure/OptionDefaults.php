@@ -44,6 +44,7 @@ final class OptionDefaults {
 			'checkout_delivery_enabled'  => true,
 			'checkout_delivery_days_ahead' => 92,
 			'checkout_delivery_holidays' => '',
+			'checkout_delivery_recurring_holidays' => '',
 			'checkout_delivery_rules'    => $this->delivery_rules(),
 			'checkout_delivery_time_slots' => $this->delivery_time_slots(),
 			'checkout_delivery_schedule' => $this->delivery_schedule(),

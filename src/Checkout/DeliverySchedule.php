@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SooCool\WooCommerce\Checkout;
 
+use SooCool\WooCommerce\Infrastructure\DeliverySettingsNormalizer;
 use SooCool\WooCommerce\Infrastructure\OptionDefaults;
 use SooCool\WooCommerce\Infrastructure\OptionRepository;
 use SooCool\WooCommerce\Infrastructure\StrictLocalDateTime;
@@ -69,6 +70,7 @@ final class DeliverySchedule {
 		$days_ahead = $this->days_ahead();
 		$last_day   = $today->modify( '+' . $days_ahead . ' days' );
 		$holidays   = $this->holiday_dates( (string) ( $settings['checkout_delivery_holidays'] ?? '' ) );
+		$recurring_holidays = DeliverySettingsNormalizer::recurring_holiday_dates( $settings['checkout_delivery_recurring_holidays'] ?? '' ) ?? array();
 		$rules      = $this->rules( $settings['checkout_delivery_schedule'] ?? $this->default_schedule() );
 		$options    = array();
 
@@ -86,7 +88,7 @@ final class DeliverySchedule {
 				}
 
 				$date = $delivery_date->format( 'Y-m-d' );
-				if ( in_array( $date, $holidays, true ) ) {
+				if ( in_array( $date, $holidays, true ) || in_array( substr( $date, 5 ), $recurring_holidays, true ) ) {
 					continue;
 				}
 
