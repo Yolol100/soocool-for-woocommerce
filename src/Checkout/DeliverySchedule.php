@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SooCool\WooCommerce\Checkout;
 
+use SooCool\WooCommerce\Infrastructure\DeliverySettingsNormalizer;
 use SooCool\WooCommerce\Infrastructure\OptionDefaults;
 use SooCool\WooCommerce\Infrastructure\OptionRepository;
 use SooCool\WooCommerce\Infrastructure\StrictLocalDateTime;
@@ -66,9 +67,10 @@ final class DeliverySchedule {
 
 		$now        = $this->now();
 		$today      = $now->setTime( 0, 0, 0 );
-		$days_ahead = max( 7, min( 92, absint( $settings['checkout_delivery_days_ahead'] ?? 92 ) ) );
+		$days_ahead = $this->days_ahead();
 		$last_day   = $today->modify( '+' . $days_ahead . ' days' );
 		$holidays   = $this->holiday_dates( (string) ( $settings['checkout_delivery_holidays'] ?? '' ) );
+		$recurring_holidays = DeliverySettingsNormalizer::recurring_holiday_dates( $settings['checkout_delivery_recurring_holidays'] ?? '' ) ?? array();
 		$rules      = $this->rules( $settings['checkout_delivery_schedule'] ?? $this->default_schedule() );
 		$options    = array();
 
@@ -86,7 +88,7 @@ final class DeliverySchedule {
 				}
 
 				$date = $delivery_date->format( 'Y-m-d' );
-				if ( in_array( $date, $holidays, true ) ) {
+				if ( in_array( $date, $holidays, true ) || in_array( substr( $date, 5 ), $recurring_holidays, true ) ) {
 					continue;
 				}
 
@@ -116,6 +118,21 @@ final class DeliverySchedule {
 
 		$this->available_options_cache = array_values( $options );
 		return $this->available_options_cache;
+	}
+
+	/** @return array<int, string> All dates in the configured calendar horizon. */
+	public function calendar_dates(): array {
+		$today = $this->now()->setTime( 0, 0, 0 );
+		$days_ahead = $this->days_ahead();
+		$dates = array();
+		for ( $offset = 0; $offset <= $days_ahead; $offset++ ) {
+			$dates[] = $today->modify( '+' . $offset . ' days' )->format( 'Y-m-d' );
+		}
+		return $dates;
+	}
+
+	private function days_ahead(): int {
+		return max( 7, min( 92, absint( $this->settings()['checkout_delivery_days_ahead'] ?? 92 ) ) );
 	}
 
 	public function is_valid_date( string $date ): bool {

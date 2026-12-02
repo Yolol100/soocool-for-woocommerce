@@ -21,7 +21,7 @@
   var unsavedSettings = { dirty: false };
   var CONNECTION_SETTING_FIELDS = ['environment', 'test_base_url', 'production_base_url', 'api_key', 'test_api_key', 'production_api_key'];
   var MAPPING_SETTING_FIELDS = ['order_reference_prefix', 'pickup_company', 'pickup_contact_name', 'pickup_email', 'pickup_phone', 'pickup_street', 'pickup_house_number', 'pickup_postal_code', 'pickup_city', 'pickup_country', 'delivery_days_offset', 'goods_description_fallback', 'packaging_type', 'temperature_regime', 'package_width', 'package_depth', 'package_height', 'package_weight', 'missing_product_weight', 'webhook_url'];
-  var DELIVERY_SETTING_FIELDS = ['checkout_delivery_enabled', 'checkout_delivery_days_ahead', 'checkout_delivery_holidays', 'checkout_delivery_schedule', 'checkout_delivery_hide_unavailable_slots', 'checkout_delivery_netherlands_surcharge_amount', 'checkout_delivery_netherlands_evening_surcharge_amount', 'checkout_delivery_belgium_surcharge_amount', 'checkout_delivery_belgium_evening_surcharge_amount', 'checkout_delivery_fee_taxable', 'checkout_delivery_fee_tax_class'];
+  var DELIVERY_SETTING_FIELDS = ['checkout_delivery_enabled', 'checkout_delivery_days_ahead', 'checkout_delivery_holidays', 'checkout_delivery_recurring_holidays', 'checkout_delivery_schedule', 'checkout_delivery_hide_unavailable_dates', 'checkout_delivery_hide_unavailable_slots', 'checkout_delivery_netherlands_surcharge_amount', 'checkout_delivery_netherlands_evening_surcharge_amount', 'checkout_delivery_belgium_surcharge_amount', 'checkout_delivery_belgium_evening_surcharge_amount', 'checkout_delivery_fee_taxable', 'checkout_delivery_fee_tax_class'];
   var AUTOMATION_SETTING_FIELDS = ['allow_resubmit', 'log_retention'];
   var LABEL_SETTING_FIELDS = ['label_output'];
 
@@ -234,6 +234,18 @@
     });
   }
 
+
+  function invalidRecurringHolidayDates(value){
+    var raw = String(value == null ? '' : value);
+    var dates = raw.split(/[\s,]+/).filter(Boolean);
+    if (raw.length > 5000 || dates.length > 366) { return true; }
+    return dates.some(function(item){
+      if (!/^\d{2}-\d{2}$/.test(item)) { return true; }
+      var parts = item.split('-').map(Number);
+      var date = new Date(Date.UTC(2000, parts[0] - 1, parts[1]));
+      return date.getUTCMonth() !== parts[0] - 1 || date.getUTCDate() !== parts[1];
+    });
+  }
 
   var soocoolWeekdayOptions = [
     { label: __('Maandag', 'soocool-for-woocommerce'), value: 'monday' },
@@ -936,6 +948,7 @@
     var deliveryEnabled = settings.checkout_delivery_enabled !== false;
     var daysAheadHasIssue = deliveryEnabled && !isIntegerInRange(settings.checkout_delivery_days_ahead, 7, 92);
     var holidaysHaveIssue = deliveryEnabled && invalidHolidayDates(settings.checkout_delivery_holidays).length > 0;
+    var recurringHolidaysHaveIssue = deliveryEnabled && invalidRecurringHolidayDates(settings.checkout_delivery_recurring_holidays);
     var surchargeAmounts = [
       settings.checkout_delivery_netherlands_surcharge_amount == null ? 0 : settings.checkout_delivery_netherlands_surcharge_amount,
       settings.checkout_delivery_netherlands_evening_surcharge_amount == null ? 0 : settings.checkout_delivery_netherlands_evening_surcharge_amount,
@@ -943,12 +956,13 @@
       settings.checkout_delivery_belgium_evening_surcharge_amount == null ? 1.5 : settings.checkout_delivery_belgium_evening_surcharge_amount
     ];
     var surchargeHasIssue = deliveryEnabled && surchargeAmounts.some(function(amount){ return !isMoneyInputValid(amount); });
-    var generalHasIssue = daysAheadHasIssue || holidaysHaveIssue;
+    var generalHasIssue = daysAheadHasIssue || holidaysHaveIssue || recurringHolidaysHaveIssue;
     function scheduleIssues(){
       var issues = [];
       var seenDays = {};
       if (daysAheadHasIssue) { issues.push(__('Het aantal dagen vooruit moet een heel getal tussen 7 en 92 zijn.', 'soocool-for-woocommerce')); }
       if (holidaysHaveIssue) { issues.push(__('Gebruik voor geblokkeerde datums geldige datums in het formaat JJJJ-MM-DD.', 'soocool-for-woocommerce')); }
+      if (recurringHolidaysHaveIssue) { issues.push(__('Gebruik geldige jaarlijks terugkerende datums in MM-DD (maand-dag), gescheiden door komma’s.', 'soocool-for-woocommerce')); }
       var activeRules = schedule.filter(function(rule){ return rule.enabled !== false; });
       if (!schedule.length) { issues.push(__('Voeg minimaal één bezorgdag toe.', 'soocool-for-woocommerce')); }
       if (schedule.length > soocoolWeekdayOptions.length) { issues.push(__('Maximaal zeven bezorgdagen zijn toegestaan.', 'soocool-for-woocommerce')); }
@@ -992,7 +1006,7 @@
       return issues;
     }
     var validationIssues = deliveryEnabled ? scheduleIssues() : [];
-    var generalIssueCount = (daysAheadHasIssue ? 1 : 0) + (holidaysHaveIssue ? 1 : 0);
+    var generalIssueCount = (daysAheadHasIssue ? 1 : 0) + (holidaysHaveIssue ? 1 : 0) + (recurringHolidaysHaveIssue ? 1 : 0);
     var surchargeIssueCount = surchargeHasIssue ? 1 : 0;
     var scheduleHasIssue = validationIssues.length > generalIssueCount + surchargeIssueCount;
     var canAddRule = schedule.length < soocoolWeekdayOptions.length;
@@ -1109,6 +1123,10 @@
               el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Activeer bezorgkeuze in de checkout', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_enabled !== false, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_enabled: v }); setSettings(next); } }))
             ),
             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
+              el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Niet-beschikbare bezorgdatums verbergen', 'soocool-for-woocommerce')), el('p', null, __('Toon alleen beschikbare bezorgdatums. Uitgeschakeld blijven niet-beschikbare datums grijs en onselecteerbaar.', 'soocool-for-woocommerce'))),
+              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Niet-beschikbare bezorgdatums verbergen', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_hide_unavailable_dates !== false, disabled: !deliveryEnabled, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_hide_unavailable_dates: v }); setSettings(next); } }))
+            ),
+            el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--toggle' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Verlopen dagdelen verbergen', 'soocool-for-woocommerce')), el('p', null, __('Verbergt verlopen dagdelen voor een rustigere checkout.', 'soocool-for-woocommerce'))),
               el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--toggle' }, el(c.ToggleControl, { label: __('Verlopen dagdelen verbergen', 'soocool-for-woocommerce'), checked: settings.checkout_delivery_hide_unavailable_slots !== false, disabled: !deliveryEnabled, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_hide_unavailable_slots: v }); setSettings(next); } }))
             ),
@@ -1119,6 +1137,10 @@
             el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--holidays' },
               el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Geblokkeerde datums / feestdagen', 'soocool-for-woocommerce')), el('p', null, __('Komma-gescheiden datums in JJJJ-MM-DD, bijvoorbeeld 2026-12-25, 2026-12-26.', 'soocool-for-woocommerce'))),
               el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--holidays' }, el(c.TextControl, { className: 'soocool-native-label-hidden', label: __('Geblokkeerde datums / feestdagen', 'soocool-for-woocommerce'), maxLength: 5000, hideLabelFromVision: true, 'aria-invalid': deliveryEnabled && invalidHolidayDates(settings.checkout_delivery_holidays).length ? 'true' : 'false', value: settings.checkout_delivery_holidays || '', disabled: !deliveryEnabled, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_holidays: v }); setSettings(next); } }))
+            ),
+            el('div', { className: 'soocool-delivery-setting-row soocool-delivery-setting-row--holidays' },
+              el('div', { className: 'soocool-delivery-setting-copy' }, el('h4', null, __('Jaarlijks terugkerende geblokkeerde datums', 'soocool-for-woocommerce')), el('p', null, __('Vaste datums in MM-DD (maand-dag), bijvoorbeeld 01-01, 12-25, 12-26. Geldt elk jaar. Laat leeg om uit te schakelen.', 'soocool-for-woocommerce'))),
+              el('div', { className: 'soocool-delivery-setting-control soocool-delivery-setting-control--holidays' }, el(c.TextControl, { className: 'soocool-native-label-hidden', label: __('Jaarlijks terugkerende geblokkeerde datums', 'soocool-for-woocommerce'), maxLength: 5000, hideLabelFromVision: true, 'aria-invalid': recurringHolidaysHaveIssue ? 'true' : 'false', value: settings.checkout_delivery_recurring_holidays || '', disabled: !deliveryEnabled, onChange: function(v){ var next = Object.assign({}, settings, { checkout_delivery_recurring_holidays: v }); setSettings(next); } }))
             )
           )
         ),

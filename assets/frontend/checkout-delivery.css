@@ -57,6 +57,7 @@
 }
 
 .soocool-delivery-options__alert[hidden],
+.soocool-delivery-day[hidden],
 .soocool-delivery-time-group[hidden] {
   display: none;
 }

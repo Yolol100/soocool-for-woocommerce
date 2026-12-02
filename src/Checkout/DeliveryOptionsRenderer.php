@@ -190,15 +190,17 @@ final class DeliveryOptionsRenderer {
 	}
 
 	private function render_date_picker( array $settings, array $options, string $current ): void {
-		$available  = $this->available_options_by_date( $options );
-		$days_ahead = max( 7, min( 92, absint( $settings['checkout_delivery_days_ahead'] ?? 92 ) ) );
-		$today      = $this->today();
-		$days       = array();
-		$months     = array();
+		// Availability remains authoritative in both display modes.
+		$available = $this->available_options_by_date( $options );
+		ksort( $available, SORT_STRING );
+		$hide_unavailable = (bool) ( $settings['checkout_delivery_hide_unavailable_dates'] ?? true );
+		$dates = $hide_unavailable ? array_keys( $available ) : $this->schedule->calendar_dates();
+		$timezone = function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
+		$days = array();
+		$months = array();
 
-		for ( $offset = 0; $offset <= $days_ahead; $offset++ ) {
-			$date_time   = $today->modify( '+' . $offset . ' days' );
-			$date        = $date_time->format( 'Y-m-d' );
+		foreach ( $dates as $date ) {
+			$date_time = new \DateTimeImmutable( $date . ' 00:00:00', $timezone );
 			$month_key   = $date_time->format( 'Y-m' );
 			$month_label = $this->month_label( $date_time );
 			$option      = $available[ $date ] ?? null;
@@ -216,11 +218,9 @@ final class DeliveryOptionsRenderer {
 			);
 		}
 
-		$available_dates       = array_keys( $available );
-		sort( $available_dates, SORT_STRING );
-		$first_available_date  = (string) ( $available_dates[0] ?? '' );
+		$first_available_date  = (string) array_key_first( $available );
 		$first_available_month = 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $first_available_date ) ? substr( $first_available_date, 0, 7 ) : '';
-		$active_month          = '' !== $current ? substr( $current, 0, 7 ) : $first_available_month;
+		$active_month          = isset( $available[ $current ] ) ? substr( $current, 0, 7 ) : $first_available_month;
 		if ( '' === $active_month || ! isset( $months[ $active_month ] ) ) {
 			$active_month = (string) array_key_first( $months );
 		}
@@ -277,7 +277,9 @@ final class DeliveryOptionsRenderer {
 			if ( ! $enabled ) {
 				echo 'disabled aria-disabled="true" ';
 			}
-			checked( $current, $date );
+			if ( $enabled ) {
+				checked( $current, $date );
+			}
 			echo ' />';
 			echo '<span class="soocool-delivery-day__card">';
 			echo '<span class="soocool-delivery-day__weekday">' . esc_html( $this->short_weekday( $date_time ) ) . '</span>';
@@ -381,15 +383,6 @@ final class DeliveryOptionsRenderer {
 		}
 
 		return $available;
-	}
-
-	private function today(): \DateTimeImmutable {
-		$timezone = function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
-		try {
-			return new \DateTimeImmutable( 'today', $timezone );
-		} catch ( \Exception ) {
-			return new \DateTimeImmutable( gmdate( 'Y-m-d' ) . ' 00:00:00', new \DateTimeZone( 'UTC' ) );
-		}
 	}
 
 	private function compact_date_label( \DateTimeImmutable $date ): string {

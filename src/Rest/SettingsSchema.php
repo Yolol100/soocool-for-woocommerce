@@ -228,6 +228,12 @@ final class SettingsSchema {
 				'sanitize_callback' => $text,
 				'validate_callback' => array( $this->validator, 'validate_holiday_dates' ),
 			),
+			'checkout_delivery_recurring_holidays' => array(
+				'type'              => 'string',
+				'required'          => false,
+				'sanitize_callback' => $text,
+				'validate_callback' => array( $this->validator, 'validate_recurring_holiday_dates' ),
+			),
 			'checkout_delivery_rules' => array(
 				'type'              => 'array',
 				'required'          => false,
@@ -254,6 +260,12 @@ final class SettingsSchema {
 				'items'             => $schedule_rule_schema,
 				'sanitize_callback' => array( $this->validator, 'sanitize_delivery_schedule_for_rest' ),
 				'validate_callback' => array( $this->validator, 'validate_delivery_schedule' ),
+			),
+			'checkout_delivery_hide_unavailable_dates' => array(
+				'type'              => 'boolean',
+				'required'          => false,
+				'sanitize_callback' => $bool,
+				'validate_callback' => $bool_validate,
 			),
 			'checkout_delivery_hide_unavailable_slots' => array(
 				'type'              => 'boolean',

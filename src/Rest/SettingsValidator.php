@@ -6,6 +6,7 @@ namespace SooCool\WooCommerce\Rest;
 
 use SooCool\WooCommerce\Domain\TaskContactFactory;
 use SooCool\WooCommerce\Infrastructure\ApiCredentialResolver;
+use SooCool\WooCommerce\Infrastructure\DeliverySettingsNormalizer;
 use SooCool\WooCommerce\Infrastructure\OptionDefaults;
 use SooCool\WooCommerce\Infrastructure\OptionRepository;
 use WP_Error;
@@ -64,6 +65,10 @@ final class SettingsValidator {
 
 		if ( array_key_exists( 'checkout_delivery_holidays', $payload ) && ! $this->validate_holiday_dates( $payload['checkout_delivery_holidays'] ) ) {
 			return new WP_Error( 'soocool_invalid_holidays', __( 'Gebruik voor feestdagen geldige datums in het formaat JJJJ-MM-DD, gescheiden door komma’s.', 'soocool-for-woocommerce' ), array( 'status' => 400 ) );
+		}
+
+		if ( array_key_exists( 'checkout_delivery_recurring_holidays', $payload ) && ! $this->validate_recurring_holiday_dates( $payload['checkout_delivery_recurring_holidays'] ) ) {
+			return new WP_Error( 'soocool_invalid_recurring_holidays', __( 'Gebruik geldige jaarlijks terugkerende datums in MM-DD (maand-dag), gescheiden door komma’s.', 'soocool-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 
 		if ( array_key_exists( 'packaging_type', $payload ) && ! $this->validate_packaging_type( $payload['packaging_type'] ) ) {
@@ -258,6 +263,7 @@ final class SettingsValidator {
 			'pickup_postal_code'         => 32,
 			'pickup_city'                => 100,
 			'checkout_delivery_holidays' => 5000,
+			'checkout_delivery_recurring_holidays' => 5000,
 			'checkout_delivery_fee_tax_class' => 200,
 			'webhook_url'                => 2048,
 			'goods_description_fallback' => 255,
@@ -327,6 +333,10 @@ final class SettingsValidator {
 		}
 
 		return null;
+	}
+
+	public function validate_recurring_holiday_dates( mixed $value ): bool {
+		return null !== DeliverySettingsNormalizer::recurring_holiday_dates( $value );
 	}
 
 	public function validate_holiday_dates( mixed $value ): bool {
