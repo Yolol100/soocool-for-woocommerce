@@ -455,6 +455,33 @@ final class DeliverySettingsNormalizer {
 		return '17:00' === $time_from && '22:00' === $time_to ? 'evening' : 'daytime';
 	}
 
+	/**
+	 * Parse fixed annual month-day exclusions; February 29 is valid in leap years only.
+	 * A null result means invalid input, not an empty list.
+	 *
+	 * @return array<int, string>|null
+	 */
+	public static function recurring_holiday_dates( mixed $value ): ?array {
+		if ( ! is_string( $value ) || strlen( $value ) > 5000 ) {
+			return null;
+		}
+
+		$dates = preg_split( '/[\s,]+/', trim( $value ), -1, PREG_SPLIT_NO_EMPTY );
+		if ( false === $dates || count( $dates ) > 366 ) {
+			return null;
+		}
+
+		foreach ( $dates as $date ) {
+			if ( 1 !== preg_match( '/^(\d{2})-(\d{2})$/D', $date, $matches ) || ! checkdate( (int) $matches[1], (int) $matches[2], 2000 ) ) {
+				return null;
+			}
+		}
+
+		$dates = array_values( array_unique( $dates ) );
+		sort( $dates, SORT_STRING );
+		return $dates;
+	}
+
 	public function sanitize_holidays( mixed $value ): string {
 		if ( is_array( $value ) ) {
 			$value = array_values( array_filter( $value, 'is_scalar' ) );

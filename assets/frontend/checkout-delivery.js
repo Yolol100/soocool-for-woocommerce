@@ -1,6 +1,7 @@
 (function () {
   var dateFieldName = 'soocool_requested_delivery_date';
   var timeFieldName = 'soocool_requested_delivery_time_slot';
+  var viewedMonths = Object.create(null);
 
   function closestRoot(element) {
     return element && element.closest ? element.closest('.soocool-delivery-options') : null;
@@ -207,6 +208,10 @@
 
     var month = months[index];
     root.setAttribute('data-soocool-active-month', month.key);
+    if (root.id) {
+      var dateInput = selectedDate(root);
+      viewedMonths[root.id] = { key: month.key, date: dateInput ? dateInput.value : '' };
+    }
 
     Array.prototype.forEach.call(root.querySelectorAll('[data-soocool-delivery-month]'), function (day) {
       var visible = day.getAttribute('data-soocool-delivery-month') === month.key;
@@ -245,7 +250,24 @@
   }
 
   function updateMonthPicker(root) {
-    var month = selectedMonth(root) || firstAvailableMonth(root) || root.getAttribute('data-soocool-active-month') || '';
+    var months = deliveryMonths(root);
+    if (!months.length) {
+      if (root.id) {
+        delete viewedMonths[root.id];
+      }
+      return;
+    }
+
+    var dateInput = selectedDate(root);
+    var remembered = root.id ? viewedMonths[root.id] : null;
+    var month = selectedMonth(root) || firstAvailableMonth(root) || '';
+
+    // Checkout fragments can be replaced while the customer is browsing a
+    // different month. Keep that view only while the selection is unchanged
+    // and the month still contains at least one available delivery date.
+    if (remembered && remembered.date === (dateInput ? dateInput.value : '') && monthIndex(months, remembered.key) >= 0) {
+      month = remembered.key;
+    }
     setActiveMonth(root, month);
   }
 
@@ -291,11 +313,20 @@
 
   function updateAll() {
     var blocks = document.querySelectorAll('.soocool-delivery-options');
+    var activeIds = Object.create(null);
     Array.prototype.forEach.call(blocks, function (root) {
+      if (root.id) {
+        activeIds[root.id] = true;
+      }
       updateMonthPicker(root);
       updateTimeGroups(root, false);
       updateNotice(root);
       setExpanded(root, !root.classList.contains('is-time-collapsed'));
+    });
+    Object.keys(viewedMonths).forEach(function (id) {
+      if (!activeIds[id]) {
+        delete viewedMonths[id];
+      }
     });
   }
 
