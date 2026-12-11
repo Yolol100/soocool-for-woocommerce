@@ -41,7 +41,11 @@
     if (!frame || !frame.querySelectorAll) {
       return [];
     }
-    return Array.prototype.slice.call(frame.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    return Array.prototype.slice.call(frame.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (element) {
+      return element.tabIndex >= 0 && !element.matches(':disabled') && !element.closest('[hidden], [inert]') && element.getClientRects().length > 0 && window.getComputedStyle(element).visibility === 'visible';
+    }).sort(function (a, b) {
+      return (a.tabIndex || Number.MAX_SAFE_INTEGER) - (b.tabIndex || Number.MAX_SAFE_INTEGER);
+    });
   }
 
   function trapFocus(event, frame) {
@@ -51,10 +55,18 @@
     var items = focusableElements(frame);
     if (!items.length) {
       event.preventDefault();
+      if (frame) {
+        frame.focus();
+      }
       return;
     }
     var first = items[0];
     var last = items[items.length - 1];
+    if (items.indexOf(document.activeElement) === -1) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+      return;
+    }
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -95,6 +107,7 @@
     overlay.className = 'components-modal__screen-overlay soocool-confirm-overlay';
     frame.className = 'components-modal__frame soocool-confirm-modal' + (options.destructive ? ' is-destructive' : '');
     frame.setAttribute('role', 'dialog');
+    frame.tabIndex = -1;
     frame.setAttribute('aria-modal', 'true');
     frame.setAttribute('aria-labelledby', titleId);
     frame.setAttribute('aria-describedby', descriptionId);
