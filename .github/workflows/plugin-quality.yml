@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2, signed tag target
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2, signed tag target
         with:
           php-version: '8.1'
           tools: composer
@@ -115,7 +115,7 @@ jobs:
         run: "$HOME/.composer/vendor/bin/phpcs --standard=phpcs.xml.dist"
 
       - name: Upload validated plugin package
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: soocool-for-woocommerce
           path: /tmp/soocool-for-woocommerce.zip
