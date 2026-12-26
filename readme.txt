@@ -4,7 +4,7 @@ Tags: woocommerce, shipping, logistics, transport, orders
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.7.149
+Stable tag: 0.7.150
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,10 @@ Site owners remain responsible for documenting SooCool as a transport/data recip
 Uninstall removes plugin settings, plugin-owned logs, locks, transients and temporary e-mail-label files. SooCool order metadata remains on WooCommerce orders for historical and audit continuity.
 
 == Changelog ==
+
+= 0.7.150 =
+* Zet het verlopen bezorgmoment bovenaan de orderkeuzelijst, direct gevolgd door de eerstvolgende geldige bezorgmomenten; bewaart alle bestaande bezorg-, dagdeel-, feestdag- en cut-offregels.
+* Bundelt de eerder op main gecontroleerde checkoutkalender met zichtbaarheidsschakelaar, terugkerende sluitingsdagen en behoud van de bekeken maand, plus de toetsenbordfix voor de beheerinterface.
 
 = 0.7.149 =
 * Verwerkt WooCommerce-variaties met Gewicht × Aantal, daarna de WooCommerce-bestelhoeveelheid.

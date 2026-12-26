@@ -1,3 +1,10 @@
+= 0.7.150 =
+* Zet het verlopen opgeslagen bezorgmoment bovenaan de WooCommerce-orderkeuzelijst in plaats van onder de laatste beschikbare datum, zodat de eerstvolgende geldige dagdelen direct bereikbaar zijn.
+* Houdt de verlopen selectie uitgeschakeld; het bestaande bezorgschema, actieve dagdelen, feestdagen, cut-off- en ophaalvensters, nonce- en rechtencontroles blijven ongewijzigd.
+* Verifieert de fout en reparatie met een PHP-regressie en een echte Chrome-toetsenbordproef: dezelfde 74 geldige keuzes, selectiepositie 74 naar 0, gevolgd door de eerste geldige vervanging.
+* Bundelt de eerder op main opgenomen checkoutkalender (#23): alleen beschikbare bezorgdagen standaard zichtbaar, optionele zichtbaarheid van onbeschikbare dagen, jaarlijks terugkerende sluitingsdagen en behoud van de bekeken maand bij checkoutupdates.
+* Bundelt de eerder opgenomen toetsenbordfocusfix voor modals (#22) en behoudt de bestaande beveiligings- en runtimechecks.
+
 = 0.7.149 =
 * Herstelt de gewichtsberekening voor WooCommerce-variaties met Gewicht en Aantal en houdt de WooCommerce-bestelhoeveelheid als aparte factor.
 * Geeft expliciete variatieattributen voorrang op een onjuist of geerfd productgewicht; ongeldige en tegenstrijdige waarden worden afgewezen.

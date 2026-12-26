@@ -47,6 +47,9 @@ jobs:
       - name: Checkout asset dependency regression
         run: php tests/checkout-delivery-assets-regression.php
 
+      - name: Admin delivery editor regression
+        run: php tests/admin-delivery-editor-regression.php
+
       - name: Sync scheduling regression
         run: php tests/sync-scheduling-regression.php
 

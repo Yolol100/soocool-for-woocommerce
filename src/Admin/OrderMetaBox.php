@@ -294,6 +294,7 @@ final class OrderMetaBox {
 		echo '<select id="soocool-requested-delivery-moment" class="soocool-order-delivery-editor__select" name="soocool_requested_delivery_moment">';
 
 		$has_current = false;
+		$moments     = array();
 		foreach ( $options as $option ) {
 			$date  = (string) ( $option['date'] ?? '' );
 			$label = (string) ( $option['label'] ?? '' );
@@ -311,10 +312,16 @@ final class OrderMetaBox {
 					$has_current = true;
 				}
 
-				echo '<option value="' . esc_attr( $value ) . '"' . selected( $selected, true, false ) . '>' . esc_html( $label . ', ' . $time_label ) . '</option>';
+				$moments[] = array(
+					'value'    => $value,
+					'label'    => $label . ', ' . $time_label,
+					'selected' => $selected,
+				);
 			}
 		}
 
+		// Keep the unavailable saved moment first, so the native select opens
+		// beside the earliest available replacements instead of the last dates.
 		if ( '' !== $current_date && ! $has_current ) {
 			$label = '' !== $current_label ? $current_label : $current_date;
 			$current_time_label = $this->meta->get_requested_delivery_time_label( $order );
@@ -322,6 +329,10 @@ final class OrderMetaBox {
 				$label .= ', ' . $current_time_label;
 			}
 			echo '<option value="" selected disabled>' . esc_html( $label . ' (' . __( 'niet meer beschikbaar', 'soocool-for-woocommerce' ) . ')' ) . '</option>';
+		}
+
+		foreach ( $moments as $moment ) {
+			echo '<option value="' . esc_attr( $moment['value'] ) . '"' . selected( $moment['selected'], true, false ) . '>' . esc_html( $moment['label'] ) . '</option>';
 		}
 
 		echo '</select>';
