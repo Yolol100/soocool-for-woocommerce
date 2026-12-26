@@ -206,7 +206,7 @@ msgid "Alleen fouten"
 msgstr ""
 
 
-#: src/Admin/OrderMetaBox.php:329
+#: src/Admin/OrderMetaBox.php:340
 msgid "Alleen geldige bezorgmomenten met een actief dagdeel kunnen worden opgeslagen. Opnieuw verzonden WooCommerce e-mails gebruiken het bijgewerkte moment."
 msgstr ""
 
@@ -481,7 +481,7 @@ msgid "Bezorgmoment"
 msgstr ""
 
 
-#: src/Admin/OrderMetaBox.php:328
+#: src/Admin/OrderMetaBox.php:339
 msgid "Bezorgmoment bijwerken"
 msgstr ""
 
@@ -1916,7 +1916,7 @@ msgid "Niet meer beschikbaar"
 msgstr ""
 
 
-#: src/Admin/OrderMetaBox.php:324
+#: src/Admin/OrderMetaBox.php:331
 msgid "niet meer beschikbaar"
 msgstr ""
 
